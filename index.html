@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLA SHOOT — Instant Reels Delivery</title>
+  <meta name="description" content="FLA SHOOT — Shoot, edit, and deliver reels in minutes. Trained reel-makers, easy booking, secure payments." />
+  <meta name="theme-color" content="#000000">
+
+  <!-- Performance / fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =============================
+       FLA SHOOT — Production-ready styles
+       Namespaced with .fla-
+       Footer is pure black and separated
+       ============================= */
+    :root{
+      --accent-1:#ff2442;
+      --accent-2:#ff586d;
+      --black-1:#070707;
+      --black-2:#0f0b0b;
+      --glass: rgba(22,10,10,0.48);
+      --muted: rgba(255,255,255,0.92);
+      --card-border: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --max-w:1240px;
+      --footer-icon-size:48px;
+    }
+
+    html { scroll-behavior: smooth; }
+    html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;color:#fff;-webkit-font-smoothing:antialiased;}
+    /* Updated background styles for FLA SHOOT */
+body{
+  background:
+    radial-gradient(800px 300px at 10% 10%, rgba(139, 69, 19, 0.15), transparent 35%),
+    radial-gradient(600px 260px at 90% 20%, rgba(165, 42, 42, 0.12), transparent 40%),
+    radial-gradient(400px 200px at 50% 80%, rgba(128, 0, 32, 0.08), transparent 50%),
+    linear-gradient(135deg, #2c0a0a 0%, #4a0e1a 25%, #5c1420 50%, #3d0c14 75%, #1a0508 100%);
+  background-attachment: fixed;
+  min-height:100vh;
+  line-height:1.36;
+}
+
+    .fla-wrap{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    a:focus,button:focus{outline:3px solid rgba(255,36,66,0.14);outline-offset:3px;border-radius:8px}
+
+    /* NAV */
+    /* Optional: Update the navbar glass effect to match the new background */
+.fla-navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1400;
+  background: rgba(44, 10, 10, 0.75);
+  backdrop-filter: blur(18px) saturate(110%);-webkit-backdrop-filter: blur(18px) saturate(110%);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+    .fla-inner{max-width:var(--max-w);margin:0 auto;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .fla-logo{font-weight:900;color:var(--accent-1);letter-spacing:1px;font-size:1.15rem;flex:0 0 auto}
+
+    .fla-icon-rail{
+      display:flex;align-items:center;justify-content:center;gap:16px;flex:1 1 auto;pointer-events:auto;
+    }
+    .fla-nav-link{
+      display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.92);
+      font-size:20px;padding:6px 10px;border-radius:8px;text-decoration:none;transition: color .14s ease, transform .14s ease;
+    }
+    .fla-nav-link:hover,.fla-nav-link:focus{ color:var(--accent-1); transform:translateY(-3px); }
+    .fla-nav-sep{width:1px;height:22px;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 6px}
+    .fla-nav-link.selected{ color:var(--accent-1); box-shadow:0 8px 24px rgba(255,36,66,0.06); transform:translateY(-3px); }
+
+    .fla-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .fla-getapp{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);background:transparent;font-weight:700}
+    .fla-contact{padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:none;color:#fff;font-weight:800}
+    .fla-menu-btn{background:transparent;border:0;color:rgba(255,255,255,0.95);font-size:20px;padding:6px}
+    .fla-nav-spacer{height:76px}
+
+    @media(max-width:767.98px){ .fla-icon-rail{display:none} }
+
+    /* HERO */
+    .fla-hero{padding:56px 0 72px;min-height:72vh;display:flex;align-items:flex-start;justify-content:center;position:relative}
+    .fla-hero-inner{display:grid;grid-template-columns:1fr;gap:18px;width:100%;max-width:var(--max-w);margin:0 auto;padding:0 18px}
+    .fla-brand{color:var(--accent-1);font-weight:900;font-size:clamp(1.1rem,2.6vw,1.6rem);margin-bottom:6px}
+    .fla-sub{color:rgba(255,130,140,0.95);font-weight:700;margin-bottom:6px}
+    .fla-headline{font-weight:900;color:var(--accent-1);font-size:clamp(2.2rem,7.5vw,4.2rem);line-height:0.95;margin:6px 0;text-shadow:0 10px 30px rgba(255,36,66,0.12)}
+    .fla-note{color:rgba(255,150,160,0.78);font-weight:600}
+    .fla-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .fla-badge-pill{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);padding:8px 14px;border-radius:14px;color:#eee;font-weight:700;display:inline-flex;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+    .fla-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .fla-primary{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));padding:12px 30px;border-radius:12px;border:none;color:#fff;font-weight:800}
+    .fla-outline{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px 26px;border-radius:12px;color:#fff;font-weight:700;backdrop-filter:blur(6px)}
+
+    /* PHONE MOCKUP */
+    .fla-phone-wrap{display:flex;justify-content:center}
+    .fla-phone{
+      --phone-base:360px;
+      width:min(92vw,var(--phone-base));
+      height:calc(min(92vw,var(--phone-base)) * 1.95);
+      border-radius:34px;padding:12px;background:linear-gradient(160deg,#212021,#0e0d0d);
+      box-shadow:0 28px 70px rgba(0,0,0,0.55);transition:transform .32s;
+    }
+    .fla-phone:hover{transform:translateY(-6px) rotateY(-3deg)}
+    .fla-screen{height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#020202,#141313);position:relative;padding:10px;display:flex;flex-direction:column}
+    .fla-pin-wrapper{position:relative;margin:0 12px;border-radius:18px;overflow:hidden;background:#000;z-index:1;flex:0 0 auto}
+    .fla-pin-wrapper{height:clamp(220px, 56%, 520px); width: calc(100% - 24px);}
+    .fla-pin-wrapper iframe{width:100%;height:100%;border:0;display:block}
+    .mockup-overlay{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(0,0,0,0.45));z-index:2;pointer-events:none}
+    .mockup-content{position:relative;z-index:3;display:flex;flex-direction:column;padding:12px;color:#fff;flex:1 1 auto}
+    .fla-status{display:flex;justify-content:space-between;padding:6px 6px 3px;color:#fff;font-weight:700}
+    .fla-greet{padding:12px 6px 0}
+    .fla-greet h3{margin:0 0 6px;font-size:1.05rem}
+    .fla-greet p{margin:0;color:rgba(255,255,255,0.92)}
+    .fla-app-grid{display:flex;gap:10px;padding:10px 6px 8px;justify-content:space-between;align-items:center}
+    .fla-app-btn{flex:1;border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:64px;text-align:center;font-weight:800}
+    .fla-app-btn i{font-size:20px}
+    .fla-app-btn.primary{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));box-shadow:0 8px 26px rgba(255,36,66,0.14);color:#fff}
+    .fla-app-btn.secondary{background:rgba(255,255,255,0.03);backdrop-filter:blur(6px);color:#fff}
+    .fla-app-btn .label{font-size:.87rem;line-height:1;margin-top:2px}
+
+    /* STATS */
+    .fla-stats{padding:56px 12px;text-align:center;background:transparent;position:relative}
+    .fla-stats::before{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent-1),transparent);opacity:.18}
+    .fla-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;max-width:880px;margin:20px auto}
+    .fla-num{font-size:clamp(1.4rem,4vw,2.2rem);color:#ff4c4c;font-weight:900}
+    .fla-label{color:rgba(255,255,255,0.92);font-weight:700;margin-top:6px}
+    .fla-chip{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);font-weight:700;color:rgba(255,255,255,0.9)}
+
+    /* FEATURE CARDS */
+    .fla-section-title{font-weight:800;font-size:clamp(1.2rem,3vw,2rem);text-align:center;margin-bottom:28px}
+    .fla-feature-card{display:flex;gap:22px;align-items:center;padding:22px;border-radius:var(--radius);background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.08));backdrop-filter: blur(8px) saturate(110%);border:1px solid var(--card-border);box-shadow: 0 10px 28px rgba(0,0,0,0.40);transition:transform .22s,box-shadow .22s;overflow:hidden;flex-direction:row;min-height:180px}
+    .fla-feature-card:hover{transform:translateY(-6px)}
+    .fla-feature-media{width:150px;flex:0 0 150px;display:flex;align-items:center;justify-content:center;position:relative}
+    .fla-feature-media img{width:130px;height:130px;border-radius:12px;object-fit:cover;filter:grayscale(1) contrast(1.03)}
+    .fla-bolt{position:absolute;left:12px;bottom:8px;width:34px;height:34px;background:var(--accent-1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(255,36,66,0.12)}
+    .fla-feature-body{flex:1}
+    .fla-feature-title{color:var(--accent-1);font-weight:800;margin:0 0 8px}
+    .fla-feature-desc{margin:0;color:rgba(255,255,255,0.88);line-height:1.5}
+
+    /* PRICING */
+    .fla-pricing{padding:64px 12px;background:transparent}
+    .fla-pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:18px;align-items:stretch}
+    .fla-plan{border-radius:14px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.08));border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,0.35);min-height:360px}
+    .fla-plan.popular{border:2px solid rgba(255,36,66,0.18)}
+    .plan-price{font-weight:900;font-size:2.4rem;color:#fff}
+    .plan-cta{margin-top:auto}
+    .fla-plan.selected{box-shadow:0 30px 70px rgba(255,36,66,0.10);border-color:var(--accent-1);transform:translateY(-6px)}
+    .fla-ribbon{position:absolute;top:-12px;right:-12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;padding:6px 12px;border-radius:12px;font-weight:800;font-size:.85rem;box-shadow:0 8px 20px rgba(255,36,66,0.12)}
+
+    /* FAQ */
+    .fla-faq{padding:56px 12px}
+    .fla-accordion .accordion-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));border:1px solid rgba(255,255,255,0.03);border-radius:12px;margin-bottom:12px;overflow:hidden}
+    .fla-accordion .accordion-button{background:transparent;color:#fff;padding:18px 20px;font-weight:800}
+    .fla-accordion .accordion-button::after{filter:invert(1)}
+    .fla-accordion .accordion-body{color:rgba(255,255,255,0.92);padding:16px 20px;border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* TESTIMONIALS */
+    .fla-testimonials{padding:56px 12px;background:transparent}
+    .fla-test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+    .fla-test-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(44, 10, 10, 0.18));
+  color:rgba(255,255,255,0.95);border-radius:var(--radius);padding:22px;
+  box-shadow:0 14px 38px rgba(0,0,0,0.55);min-height:180px;display:flex;flex-direction:column;gap:14px;
+  border:1px solid rgba(255,255,255,0.05)
+}
+    .fla-test-quote{font-style:italic;color:rgba(255,255,255,0.95);line-height:1.5;font-size:0.95rem}
+    .fla-test-meta{display:flex;align-items:center;gap:12px;margin-top:auto}
+    .fla-test-meta img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,36,66,0.08)}
+    .fla-test-meta .name{font-weight:800;color:#fff}
+    .fla-test-meta .role{font-size:.9rem;color:rgba(255,255,255,0.68)}
+
+    /* FOOTER (pure black separate band) */
+    .fla-footer {
+  background: linear-gradient(180deg, #1a0508 0%, #000000 100%);
+  color: rgba(255,255,255,0.92);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.8);
+  padding-top:40px;
+  padding-bottom:18px;
+}
+
+
+    .fla-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    .fla-footer .brand{font-weight:900;color:var(--accent-1);font-size:1.15rem}
+    .fla-footer .links a{display:block;color:rgba(255,255,255,0.88);margin:8px 0;text-decoration:none}
+    .fla-newsletter{background:transparent;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .fla-newsletter input{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:10px;border-radius:8px;width:100%}
+    .fla-social a{display:inline-flex;align-items:center;justify-content:center;width:var(--footer-icon-size);height:var(--footer-icon-size);border-radius:10px;background:rgba(255,255,255,0.02);margin-right:8px;color:#fff;text-decoration:none;font-size:22px;transition:transform .12s, box-shadow .12s}
+    .fla-social a:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+
+    /* bottom rights band (separate small bar) */
+    .fla-bottom-bar{
+      background:#000; /* pure black */
+      border-top:1px solid rgba(255,255,255,0.02);
+      padding:12px 20px;
+      text-align:center;
+      color:rgba(255,255,255,0.6);
+      margin-top:18px;
+    }
+    .fla-bottom-bar a{color:rgba(255,255,255,0.78);text-decoration:none;margin:0 8px}
+
+    /* helpers & responsive */
+    .row.align-items-stretch > [class*='col-']{display:flex;flex-direction:column}
+    .h-100-flex{display:flex;flex-direction:column;height:100%}
+
+    @media(max-width:767.98px){
+      .fla-feature-card{
+  display:flex;gap:22px;align-items:center;padding:22px;border-radius:var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(44, 10, 10, 0.15));
+  backdrop-filter: blur(12px) saturate(110%);
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  transition:transform .22s,box-shadow .22s;overflow:hidden;flex-direction:row;min-height:180px
+}
+
+      .fla-feature-media{width:100%;flex:0 0 auto;margin-bottom:10px}
+      .fla-feature-media img{width:160px;height:160px}
+      .fla-plan{
+  border-radius:14px;padding:22px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(44, 10, 10, 0.12));
+  border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 12px 34px rgba(0,0,0,0.45);min-height:360px
+}
+      .fla-pin-wrapper{height:clamp(180px, 40%, 320px)}
+      .fla-getapp{display:none}
+      .fla-footer-grid{padding:0 12px}
+    }
+    @media (prefers-reduced-motion: reduce) { *{transition:none !important} }
+
+
+
+
+
+
+    
+
+
+    
+  </style>
+</head>
+<body id="top">
+
+  <!-- NAV -->
+  <header class="fla-navbar" role="banner" aria-label="Top Navigation">
+  <div class="fla-inner">
+    <!-- Logo: full page navigation (not just fragment) -->
+    <a class="fla-logo" href="index.html" onclick="window.location=this.href; return true;" aria-label="FLA SHOOT home" title="Home">FLA<span class="second">SH</span>OOT</a>
+
+    <!-- center icon rail (desktop) — pages first, section anchors point to index.html#
+         Each link uses an onclick guard to force full navigation if another script intercepts clicks -->
+    <nav class="fla-icon-rail d-none d-md-flex" role="navigation" aria-label="Primary">
+      <a class="fla-nav-link" href="index.html" onclick="window.location=this.href; return true;" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="journey.html" onclick="window.location=this.href; return true;" aria-label="Journey" title="Journey"><i class="fa-solid fa-clock"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="ourwork.html" onclick="window.location=this.href; return true;" aria-label="Explore" title="Explore"><i class="fa-solid fa-compass"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="partner.html" onclick="window.location=this.href; return true;" aria-label="Partners" title="Partners"><i class="fa-solid fa-star"></i></a>
+  
+    </nav>
+
+    <!-- right actions (logo & icon rail alignment kept consistent with .fla-inner) -->
+    <div class="fla-actions">
+      <a class="fla-getapp d-none d-sm-inline-flex" href="#" aria-label="Get the App"><i class="fa-solid fa-mobile-screen-button"></i> Get the App <i class="fa-solid fa-chevron-right" style="opacity:.8;margin-left:6px"></i></a>
+      <button class="fla-contact" aria-label="Contact us">Contact Us</button>
+
+      <!-- mobile menu button — we sync aria-expanded in JS -->
+      <button class="fla-menu-btn d-md-none ms-2" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#flaOffcanvas" aria-controls="flaOffcanvas" aria-expanded="false" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Offcanvas mobile menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="flaOffcanvas" aria-labelledby="flaOffcanvasLabel" style="background:linear-gradient(180deg, rgba(20,6,6,0.98), rgba(10,3,3,0.98));">
+    <div class="offcanvas-header">
+      <h5 id="flaOffcanvasLabel">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="index.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-house" style="font-size:1.4rem; color:white;"></i> Home
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="journey.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-clock" style="font-size:1.4rem; color:white;"></i> Journey
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="ourwork.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-compass" style="font-size:1.4rem; color:white;"></i> Explore
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="partner.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-wand-magic-sparkles" style="font-size:1.4rem; color:white;"></i> Partners
+</a>
+
+      <hr class="border-secondary">
+      <div class="d-grid gap-2 mt-3">
+        <a class="btn btn-outline-light" href="#"><i class="fa-solid fa-mobile-screen-button"></i> Get the App</a>
+        <button class="btn btn-danger" type="button">Contact Us</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- nav spacer -->
+  <div class="fla-nav-spacer" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <main class="fla-hero" role="main" aria-label="Hero">
+    <div class="fla-hero-inner fla-wrap">
+      <div class="order-2 order-lg-1">
+        <div class="fla-brand">FLA SHOOT</div>
+        <div class="fla-sub">World's First One Content Service</div>
+        <div class="fla-headline">We Shoot • Edit • Deliver Reels in 10 Minutes*</div>
+        <div class="fla-note">*Average delivery time for standard reels</div>
+
+        <div class="fla-badges mt-3 mb-2">
+          <div class="fla-badge-pill"><i class="fa-brands fa-apple" aria-hidden="true"></i> Shot on iPhone</div>
+          <div class="fla-badge-pill"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Backed by ISB</div>
+        </div>
+
+        <div class="fla-cta">
+          <button class="fla-primary" type="button">Book Now</button>
+          <button class="fla-outline" type="button">Become a Partner</button>
+        </div>
+      </div>
+
+      <!-- PHONE MOCKUP -->
+      <div class="fla-phone-wrap order-1 order-lg-2" aria-hidden="true">
+        <div class="fla-phone" role="presentation">
+          <div class="fla-screen" role="img" aria-label="Mobile app preview">
+            <!-- Pinned iframe -->
+            <div class="fla-pin-wrapper" aria-hidden="true">
+              <iframe title="Pinterest embed" src="https://assets.pinterest.com/ext/embed.html?id=361343570113980916" scrolling="no" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="mockup-overlay" aria-hidden="true"></div>
+
+            <!-- overlay content -->
+            <div class="mockup-content">
+              <div class="fla-status" aria-hidden="true">
+                <div>9:41</div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="display:flex;gap:3px;align-items:flex-end">
+                    <div style="width:3px;height:4px;background:#fff;border-radius:1px"></div>
+                    <div style="width:3px;height:6px;background:#fff;border-radius:1px"></div>
+                    <div style="width:3px;height:8px;background:#fff;border-radius:1px"></div>
+                    <div style="width:3px;height:10px;background:#fff;border-radius:1px"></div>
+                  </div>
+                  <div style="width:24px;height:12px;border:1px solid #fff;border-radius:2px;position:relative">
+                    <div style="width:76%;height:100%;background:#fff;border-radius:1px"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fla-greet" aria-hidden="true">
+                <h3>Hey, Shrey</h3>
+                <p>You are just in the right place!</p>
+              </div>
+
+              <div style="flex:1 1 auto"></div>
+
+              <!-- App controls aligned & sized -->
+              <div class="fla-app-grid" role="group" aria-label="App actions">
+                <button class="fla-app-btn primary" title="Book Now" aria-label="Book Now">
+                  <i class="icon fa-solid fa-plus"></i>
+                  <div class="label">Book Now</div>
+                </button>
+
+                <button class="fla-app-btn secondary" title="Packages" aria-label="Packages">
+                  <i class="icon fa-solid fa-box"></i>
+                  <div class="label">Packages</div>
+                </button>
+
+                <button class="fla-app-btn secondary" title="Wallet" aria-label="Wallet">
+                  <i class="icon fa-solid fa-wallet"></i>
+                  <div class="label">My Wallet</div>
+                </button>
+
+                <button class="fla-app-btn secondary" title="Settings" aria-label="Settings">
+                  <i class="icon fa-solid fa-gear"></i>
+                  <div class="label">Settings</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STATS -->
+  <section class="fla-stats" aria-label="Statistics">
+    <div class="fla-wrap text-center">
+      <div class="fla-stats-grid" role="list">
+        <div class="fla-stat" role="listitem">
+          <div class="fla-num" data-target="50000">0</div>
+          <div class="fla-label">Reels Delivered</div>
+        </div>
+        <div class="fla-stat" role="listitem">
+          <div class="fla-num" data-target="4.9">0</div>
+          <div class="fla-label">Rating</div>
+        </div>
+        <div class="fla-stat" role="listitem">
+          <div class="fla-num" data-target="500">0</div>
+          <div class="fla-label">Reel-Makers</div>
+        </div>
+      </div>
+
+      <div class="fla-featured mt-3" aria-hidden="true">
+        <span class="fla-chip">FEATURED IN</span>
+        <span class="fla-chip">Outlook</span>
+        <span class="fla-chip">Econ. Times</span>
+        <span class="fla-chip">Hindustan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="fla-cards" aria-labelledby="features-title">
+    <div class="fla-wrap">
+      <h2 id="features-title" class="fla-section-title">Not Just Instant <span class="accent">Delivery, But..</span></h2>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-md-6 h-100-flex">
+          <article class="fla-feature-card h-100">
+            <div class="fla-feature-media">
+              <img src="https://source.unsplash.com/600x600/?portrait,man" alt="Reel maker">
+              <div class="fla-bolt" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+            <div class="fla-feature-body">
+              <h3 class="fla-feature-title">Trained &amp; Certified Reel Makers</h3>
+              <p class="fla-feature-desc">Each Partner clears 6 filters to get their certification</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 h-100-flex">
+          <article class="fla-feature-card h-100">
+            <div class="fla-feature-media">
+              <img src="https://source.unsplash.com/600x600/?hand,phone,mobile" alt="Easy booking">
+              <div class="fla-bolt" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+            <div class="fla-feature-body">
+              <h3 class="fla-feature-title">Easy Booking</h3>
+              <p class="fla-feature-desc">Stop struggling with complex booking procedure</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 h-100-flex">
+          <article class="fla-feature-card h-100">
+            <div class="fla-feature-media">
+              <img src="https://source.unsplash.com/600x600/?happy,man,celebrate" alt="Pricing">
+              <div class="fla-bolt" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+            <div class="fla-feature-body">
+              <h3 class="fla-feature-title">Unbelievable Pricing</h3>
+              <p class="fla-feature-desc">Each reel starts at 1999/-</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 h-100-flex">
+          <article class="fla-feature-card h-100">
+            <div class="fla-feature-media">
+              <img src="https://source.unsplash.com/600x600/?security,shield,lock" alt="Secure">
+              <div class="fla-bolt" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+            <div class="fla-feature-body">
+              <h3 class="fla-feature-title">Safe &amp; Secure</h3>
+              <p class="fla-feature-desc">You &amp; your data is safe and secured.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="fla-pricing" aria-labelledby="pricing-title">
+    <div class="fla-wrap text-center">
+      <h2 id="pricing-title" class="fla-pricing-title">Choose a Plan That Fits Your Content</h2>
+
+      <div class="fla-pricing-grid mt-4">
+        <div class="fla-plan" data-plan="basic" tabindex="0" aria-label="Basic plan">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="plan-name">Basic</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,0.85)">Starter</div>
+          </div>
+          <div>
+            <div class="plan-price">₹999</div><div class="plan-period" style="display:inline-block;margin-left:8px;color:rgba(255,255,255,0.8)">/reel</div>
+          </div>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 10–20s Reel</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Basic edits</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 1 revision</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 24–48 hr delivery</li>
+          </ul>
+          <div class="plan-cta"><button class="btn btn-outline-light w-100" aria-label="Choose Basic plan">Choose Basic</button></div>
+        </div>
+
+        <div class="fla-plan popular" data-plan="pro" tabindex="0" aria-label="Pro plan (most popular)" style="position:relative">
+          <div class="fla-ribbon">POPULAR</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="plan-name">Pro</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,0.85)">Best value</div>
+          </div>
+          <div>
+            <div class="plan-price">₹1999</div><div class="plan-period" style="display:inline-block;margin-left:8px;color:rgba(255,255,255,0.8)">/reel</div>
+          </div>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 30–60s Reel</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Professional edits</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 2 revisions</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> 10–24 hr delivery</li>
+          </ul>
+          <div class="plan-cta"><button class="btn btn-danger w-100" aria-label="Choose Pro plan">Choose Pro</button></div>
+        </div>
+
+        <div class="fla-plan" data-plan="business" tabindex="0" aria-label="Business plan">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="plan-name">Business</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,0.85)">Enterprise</div>
+          </div>
+          <div>
+            <div class="plan-price">Custom</div><div class="plan-period" style="display:inline-block;margin-left:8px;color:rgba(255,255,255,0.8)">/contact</div>
+          </div>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Dedicated reel-maker</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Priority delivery</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Bulk discounts</li>
+            <li><i class="fa-solid fa-check" style="color:var(--accent-1);margin-right:8px"></i> Custom workflow</li>
+          </ul>
+          <div class="plan-cta"><button class="btn btn-outline-light w-100" aria-label="Contact for Business plan">Contact Sales</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-section" class="fla-faq" aria-labelledby="faq-title">
+    <div class="fla-wrap">
+      <h2 id="faq-title" class="fla-section-title">Frequently Asked Questions</h2>
+
+      <div class="fla-accordion accordion" id="flaFaqAccordion" role="tablist">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq-heading-1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="false" aria-controls="faq-collapse-1">
+              How quickly can I get a reel delivered?
+            </button>
+          </h2>
+          <div id="faq-collapse-1" class="accordion-collapse collapse" aria-labelledby="faq-heading-1" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">
+              Our average delivery for standard reels is around 10 minutes after shoot and edit confirmation. Complex requests or longer reels may take longer — each plan shows typical delivery time.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq-heading-2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-2" aria-expanded="false" aria-controls="faq-collapse-2">
+              Can I request revisions?
+            </button>
+          </h2>
+          <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">
+              Yes — each plan includes a number of revisions (Basic: 1, Pro: 2). Additional revisions can be requested for a small fee or by choosing a higher-tier plan.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq-heading-3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-3" aria-expanded="false" aria-controls="faq-collapse-3">
+              Do you provide custom packages for businesses?
+            </button>
+          </h2>
+          <div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">
+              Absolutely — our Business plan includes dedicated reel-makers, priority delivery, and custom workflows. Contact our Sales team for a tailored quote.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq-heading-4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-4" aria-expanded="false" aria-controls="faq-collapse-4">
+              How secure is my data?
+            </button>
+          </h2>
+          <div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">
+              We follow industry-standard security practices. All files are transferred over TLS, and sensitive data is stored with encryption. Partners are vetted and certified.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="fla-testimonials" aria-labelledby="testimonials-title">
+    <div class="fla-wrap text-center">
+      <h2 id="testimonials-title" class="fla-section-title">What Our Customers Say</h2>
+
+      <div class="fla-test-grid mt-3">
+        <div class="fla-test-card">
+          <div class="fla-test-quote">“FLA SHOOT turned around an urgent reel the same day — the team made the process effortless and the result exceeded expectations.”</div>
+          <div class="fla-test-meta">
+            <img src="https://source.unsplash.com/100x100/?woman,portrait" alt="Reviewer 1">
+            <div><div class="name">Celia Almeda</div><div class="role">CEO, Company</div></div>
+          </div>
+        </div>
+
+        <div class="fla-test-card">
+          <div class="fla-test-quote">“Fast, professional, and the edits were spot on — our social engagement jumped after the reels they produced.”</div>
+          <div class="fla-test-meta">
+            <img src="https://source.unsplash.com/100x100/?man,portrait" alt="Reviewer 2">
+            <div><div class="name">Frank Kinney</div><div class="role">Financial Director</div></div>
+          </div>
+        </div>
+
+        <div class="fla-test-card">
+          <div class="fla-test-quote">“Great pricing for the quality and turnaround — highly recommend for creators who need quick, polished content.”</div>
+          <div class="fla-test-meta">
+            <img src="https://source.unsplash.com/100x100/?portrait,smile" alt="Reviewer 3">
+            <div><div class="name">Alex Morgan</div><div class="role">Content Creator</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (pure black band) -->
+  <footer role="contentinfo" class="fla-footer" aria-labelledby="footer-heading">
+    <div class="fla-wrap">
+      <div class="fla-footer-grid" id="footer-heading">
+        <div>
+          <div class="brand">FLA<span style="color:#fff">SH</span>OOT</div>
+          <p style="color:rgba(255,255,255,0.8);margin-top:8px">Instant reels delivered with creative quality and lightning speed. Trusted by creators and brands.</p>
+          <div style="margin-top:12px">
+  <a class="fla-social" href="#" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-instagram"></i></a>
+  
+  <a class="fla-social" href="#" aria-label="YouTube" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-youtube"></i></a>
+  
+  <a class="fla-social" href="#" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-linkedin"></i></a>
+  
+  <a class="fla-social" href="#" aria-label="X (Twitter)" style="display:inline-flex;align-items:center;justify-content:center;margin-right:0;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-x-twitter"></i></a>
+</div>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Product</strong>
+          <a href="#features-title">Features</a>
+          <a href="#pricing-title">Pricing</a>
+          <a href="#faq-title">FAQ</a>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Company</strong>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Partner</a>
+        </div>
+
+        <div>
+          <strong style="display:block;margin-bottom:8px">Newsletter</strong>
+          <div class="fla-newsletter">
+            <form id="fla-newsletter-form" class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Thanks — newsletter signup demo.');">
+              <input aria-label="Your email" type="email" placeholder="Enter your email" required />
+              <button class="fla-primary" type="submit">Subscribe</button>
+            </form>
+            <small style="display:block;margin-top:8px;color:rgba(255,255,255,0.6)">We send occasional updates. No spam.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom rights band (separated, pure black) -->
+      <div class="fla-bottom-bar" role="contentinfo" aria-label="Site copyright and links">
+        <small>© <span id="year"></span> FLA SHOOT — All rights reserved · <a href="#" rel="noopener">Privacy</a> · <a href="#" rel="noopener">Terms</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating chat -->
+  <button class="fla-chat" aria-label="Open chat" title="Chat with us" style="position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(255,36,66,0.14);z-index:1400;border:4px solid rgba(0,0,0,0.12);cursor:pointer">
+    <i class="fa-solid fa-comment-dots" style="color:#fff;font-size:20px"></i>
+  </button>
+
+
+  <!-- Bootstrap JS (defer) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- Page script (defer) -->
+  <script defer>
+    (function(){
+      // Year
+      const yearEl = document.getElementById('year');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Nav spacer sizing
+      const nav = document.querySelector('.fla-navbar');
+      const spacer = document.querySelector('.fla-nav-spacer');
+      function setNavSpacer(){ if(nav && spacer) spacer.style.height = nav.getBoundingClientRect().height + 'px'; }
+      function debounce(fn, ms=120){let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a), ms);} }
+      window.addEventListener('load', setNavSpacer);
+      window.addEventListener('resize', debounce(setNavSpacer,120));
+
+      // Count-up animation (safe math)
+      function animateNumber(node, target, duration=1200){
+        if(!node) return;
+        target = Number(target) || 0;
+        const isFloat = String(target).includes('.');
+        let startTime = null;
+        function step(ts){
+          if(!startTime) startTime = ts;
+          const progress = Math.min((ts - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          if(isFloat){
+            node.textContent = (Math.round((target * eased) * 10) / 10).toFixed(1);
+          } else {
+            node.textContent = Math.floor(target * eased).toLocaleString();
+          }
+          if(progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      const statNodes = document.querySelectorAll('.fla-stats .fla-num');
+      const statsSection = document.querySelector('.fla-stats');
+      if(statsSection && 'IntersectionObserver' in window){
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              statNodes.forEach(node => animateNumber(node, node.getAttribute('data-target')));
+              obs.disconnect();
+            }
+          });
+        }, {threshold:0.25});
+        io.observe(statsSection);
+      } else {
+        window.addEventListener('load', ()=> statNodes.forEach(node => animateNumber(node, node.getAttribute('data-target'))));
+      }
+
+      // Offcanvas behaviour
+      document.querySelectorAll('.offcanvas a').forEach(a=>{
+        a.addEventListener('click', ()=> {
+          const off = document.querySelector('.offcanvas.show');
+          if(off) bootstrap.Offcanvas.getInstance(off)?.hide();
+        });
+      });
+
+      // Nav icon highlighting
+      const navLinks = document.querySelectorAll('.fla-icon-rail .fla-nav-link');
+      function clearSelected(){ navLinks.forEach(l => l.classList.remove('selected')); }
+      navLinks.forEach(link=>{
+        link.addEventListener('click', function(){
+          clearSelected(); this.classList.add('selected');
+        });
+        link.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); link.click(); }});
+      });
+
+      // Section observer mapping
+      const mapping = [
+        {id:'#top', selector:'.fla-icon-rail .fla-nav-link[href="#top"]'},
+        {id:'#features-title', selector:'.fla-icon-rail .fla-nav-link[href="#features-title"]'},
+        {id:'#pricing-title', selector:'.fla-icon-rail .fla-nav-link[href="#pricing-title"]'},
+        {id:'#testimonials-title', selector:'.fla-icon-rail .fla-nav-link[href="#testimonials-title"]'},
+        {id:'#faq-title', selector:'.fla-icon-rail .fla-nav-link[href="#faq-title"]'}
+      ];
+      if('IntersectionObserver' in window){
+        const obs = new IntersectionObserver((entries)=>{
+          entries.forEach(entry=>{
+            const id = '#' + entry.target.id;
+            const map = mapping.find(m => m.id === id);
+            if(map){
+              const link = document.querySelector(map.selector);
+              if(entry.isIntersecting){ clearSelected(); link?.classList.add('selected'); }
+            }
+          });
+        }, {root:null, rootMargin:'-35% 0px -40% 0px', threshold:0});
+        mapping.forEach(m => {
+          const el = document.querySelector(m.id);
+          if(el) obs.observe(el);
+        });
+      }
+
+      // Pricing click selection + keyboard
+      const plans = document.querySelectorAll('.fla-plan');
+      plans.forEach(p=>{
+        p.addEventListener('click', ()=> {
+          plans.forEach(x=>x.classList.remove('selected'));
+          p.classList.add('selected');
+        });
+        p.addEventListener('keydown', e=> { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); }});
+      });
+
+      // Open first FAQ on large screens
+      if(window.innerWidth >= 992){
+        const firstCollapse = document.getElementById('faq-collapse-1');
+        if(firstCollapse && !firstCollapse.classList.contains('show')){
+          const bs = bootstrap.Collapse.getOrCreateInstance(firstCollapse, {toggle:false});
+          bs.show();
+        }
+      }
+
+      // Reduced motion
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(reduced && reduced.matches){
+        document.querySelectorAll('*').forEach(el => el.style.transition = 'none');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLA SHOOT — Instant Reels Delivery & Creator Network</title>
+  <meta name="description" content="FLA SHOOT — Shoot, edit, and deliver reels in minutes. Join our creator network." />
+  <meta name="theme-color" content="#1a0508">
+
+  <!-- Performance / fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =============================
+       FLA SHOOT — Production-ready styles (upgraded)
+       Keep the original color theme and navbar/footer
+       ============================= */
+    :root{
+      --accent-1:#ff2442;
+      --accent-2:#ff586d;
+      --black-1:#070707;
+      --glass: rgba(22,10,10,0.48);
+      --muted: rgba(255,255,255,0.92);
+      --card-border: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --max-w:1240px;
+      --footer-icon-size:48px;
+
+      /* journey layout defaults */
+      --journey-gap: 20px;
+      --journey-cols: 3;
+    }
+
+    html { scroll-behavior: smooth; }
+    html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;color:#fff;-webkit-font-smoothing:antialiased;}
+    /* Background (burgundy gradients) */
+    body{
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(139, 69, 19, 0.15), transparent 35%),
+        radial-gradient(600px 260px at 90% 20%, rgba(165, 42, 42, 0.12), transparent 40%),
+        radial-gradient(400px 200px at 50% 80%, rgba(128, 0, 32, 0.08), transparent 50%),
+        linear-gradient(135deg, #2c0a0a 0%, #4a0e1a 25%, #5c1420 50%, #3d0c14 75%, #1a0508 100%);
+      background-attachment: fixed;
+      min-height:100vh;
+      line-height:1.36;
+    }
+
+    .fla-wrap{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    a:focus,button:focus{outline:3px solid rgba(255,36,66,0.14);outline-offset:3px;border-radius:8px}
+
+    /* NAV */
+    .fla-navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1400;
+      background: rgba(44, 10, 10, 0.75);
+      backdrop-filter: blur(18px) saturate(110%);-webkit-backdrop-filter: blur(18px) saturate(110%);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    }
+    .fla-inner{max-width:var(--max-w);margin:0 auto;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .fla-logo{font-weight:900;color:var(--accent-1);letter-spacing:1px;font-size:1.15rem;flex:0 0 auto}
+    .fla-icon-rail{display:flex;align-items:center;justify-content:center;gap:16px;flex:1 1 auto;pointer-events:auto;}
+    .fla-nav-link{display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.92);font-size:20px;padding:6px 10px;border-radius:8px;text-decoration:none;transition: color .14s ease, transform .14s ease}
+    .fla-nav-link:hover,.fla-nav-link:focus{ color:var(--accent-1); transform:translateY(-3px); }
+    .fla-nav-sep{width:1px;height:22px;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 6px}
+    .fla-nav-link.selected{ color:var(--accent-1); box-shadow:0 8px 24px rgba(255,36,66,0.06); transform:translateY(-3px); }
+
+    .fla-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .fla-getapp{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);background:transparent;font-weight:700}
+    .fla-contact{padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:none;color:#fff;font-weight:800}
+    .fla-menu-btn{background:transparent;border:0;color:rgba(255,255,255,0.95);font-size:20px;padding:6px}
+    .fla-nav-spacer{height:76px}
+    @media(max-width:767.98px){ .fla-icon-rail{display:none} }
+
+    /* reveal anim */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.inview{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){ .reveal{transition:none!important} }
+
+    /* CARD GLOW */
+    .card-hover{position:relative;overflow:hidden;border-radius:var(--radius);transition:transform .36s cubic-bezier(.2,.9,.3,1),box-shadow .36s ease;will-change:transform,box-shadow}
+    .card-hover::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02);}
+    .card-hover:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(255,36,66,0.06),0 8px 22px rgba(0,0,0,0.6)}
+    .card-hover .glow{position:absolute;left:0;top:0;width:300%;height:300%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .36s ease, transform .36s ease;mix-blend-mode:screen;border-radius:50%}
+    .card-hover:hover .glow{opacity:1}
+    .card-hover .glow{background:radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,36,66,0.14) 0%, rgba(255,88,109,0.08) 8%, rgba(255,88,109,0.03) 18%, rgba(0,0,0,0) 30%)}
+
+    /* FOOTER */
+    .fla-footer {
+      background: linear-gradient(180deg, #1a0508 0%, #000000 100%);
+      color: rgba(255,255,255,0.92);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.8);
+      padding-top:40px;
+      padding-bottom:18px;
+    }
+    .fla-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    .fla-footer .brand{font-weight:900;color:var(--accent-1);font-size:1.15rem}
+    .fla-footer .links a{display:block;color:rgba(255,255,255,0.88);margin:8px 0;text-decoration:none}
+    .fla-newsletter{background:transparent;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .fla-newsletter input{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:10px;border-radius:8px;width:100%}
+    .fla-social a{display:inline-flex;align-items:center;justify-content:center;width:var(--footer-icon-size);height:var(--footer-icon-size);border-radius:10px;background:rgba(255,255,255,0.02);margin-right:8px;color:#fff;text-decoration:none;font-size:22px;transition:transform .12s, box-shadow .12s}
+    .fla-social a:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+
+    .fla-bottom-bar{background:#000;border-top:1px solid rgba(255,255,255,0.02);padding:12px 20px;text-align:center;color:rgba(255,255,255,0.6);margin-top:18px}
+
+
+    /* --------------------------
+       FOUNDERS: borderless black image blocks
+       -------------------------- */
+    .founders-section{padding:64px 0 40px}
+    .founders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto;align-items:start}
+    .founder-card{
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      background:#000;
+      border:none;
+      box-shadow:0 28px 60px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      padding:0;
+      height:420px;
+    }
+    .founder-photo{width:100%;height:100%;object-fit:cover;display:block;background:#000;border-radius:0}
+    .founder-meta{position:absolute;left:18px;right:18px;bottom:18px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.6));backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    .founder-meta h3{margin:0;font-size:1.15rem;font-weight:900}
+    .founder-meta p{margin:6px 0 0;color:rgba(255,255,255,0.86);font-weight:700}
+    .founder-bio{display:block;margin-top:12px;color:rgba(255,255,255,0.82);font-size:.95rem;line-height:1.4}
+
+    @media(max-width:1000px){ .founders-grid{grid-template-columns:repeat(2,1fr)} .founder-card{height:380px} }
+    @media(max-width:640px){ .founders-grid{grid-template-columns:1fr} .founder-card{height:360px} }
+
+
+    /* --------------------------
+       JOURNEY: multi-card view with whole-view scrolling
+       -------------------------- */
+    .journey-section{padding:56px 0 120px}
+    .journey-inner{max-width:1180px;margin:0 auto;position:relative}
+
+    /* responsive columns: override the --journey-cols variable on container */
+    @media (max-width:1000px){ .journey-inner{ --journey-cols: 2; --journey-gap: 16px; } }
+    @media (max-width:640px){ .journey-inner{ --journey-cols: 1; --journey-gap: 12px; } }
+
+    .carousel-viewport{overflow:hidden;position:relative}
+    .carousel-track{
+      display:grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - ((var(--journey-cols) - 1) * var(--journey-gap))) / var(--journey-cols));
+      gap: var(--journey-gap);
+      padding:8px 6px;
+      overflow-x:auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width: none; /* Firefox */
+    }
+    .carousel-track::-webkit-scrollbar{ display:none; } /* hide scrollbar */
+
+    .carousel-card{
+      scroll-snap-align:start;
+      border-radius:14px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(44,10,10,0.12));
+      box-shadow:0 18px 40px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.03);
+      min-height:180px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+    .carousel-card h3{margin:6px 0 8px;font-size:1.05rem;font-weight:900;color:var(--accent-1)}
+    .carousel-card p{margin:0;color:rgba(255,255,255,0.88);line-height:1.5}
+    .carousel-card .meta{display:flex;gap:8px;align-items:center}
+    .carousel-card .date-pill{margin-left:auto;padding:6px 10px;border-radius:999px;background:rgba(255,36,66,0.06);border:1px solid rgba(255,36,66,0.06);color:var(--accent-1);font-weight:700}
+
+    /* circular arrow buttons positioned on left/right */
+    .carousel-arrow{
+      width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      position:absolute;top:50%;transform:translateY(-50%);z-index:40;border:0;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 18px 40px rgba(0,0,0,0.45);cursor:pointer;
+    }
+    .carousel-arrow.left{left:10px}
+    .carousel-arrow.right{right:10px}
+    .carousel-arrow:disabled{opacity:.36;cursor:not-allowed;box-shadow:none;background:rgba(0,0,0,0.32);color:#fff}
+
+    @media(max-width:640px){ .carousel-arrow{width:46px;height:46px} }
+
+    /* small responsive tweaks */
+    @media(max-width:900px){
+      .carousel-card{padding:14px;}
+    }
+    @media(max-width:640px){
+      .carousel-track{padding:6px;}
+      .carousel-card{padding:12px;}
+    }
+
+  </style>
+</head>
+<body id="top">
+
+  <!-- NAV -->
+  <header class="fla-navbar" role="banner" aria-label="Top Navigation">
+  <div class="fla-inner">
+    <!-- Logo: full page navigation (not just fragment) -->
+    <a class="fla-logo" href="index.html" onclick="window.location=this.href; return true;" aria-label="FLA SHOOT home" title="Home">FLA<span class="second">SH</span>OOT</a>
+
+    <!-- center icon rail (desktop) — pages first, section anchors point to index.html#
+         Each link uses an onclick guard to force full navigation if another script intercepts clicks -->
+    <nav class="fla-icon-rail d-none d-md-flex" role="navigation" aria-label="Primary">
+      <a class="fla-nav-link" href="index.html" onclick="window.location=this.href; return true;" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="journey.html" onclick="window.location=this.href; return true;" aria-label="Journey" title="Journey"><i class="fa-solid fa-clock"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="ourwork.html" onclick="window.location=this.href; return true;" aria-label="Explore" title="Explore"><i class="fa-solid fa-compass"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="partner.html" onclick="window.location=this.href; return true;" aria-label="Partners" title="Partners"><i class="fa-solid fa-star"></i></a>
+  
+    </nav>
+
+    <!-- right actions (logo & icon rail alignment kept consistent with .fla-inner) -->
+    <div class="fla-actions">
+      <a class="fla-getapp d-none d-sm-inline-flex" href="#" aria-label="Get the App"><i class="fa-solid fa-mobile-screen-button"></i> Get the App <i class="fa-solid fa-chevron-right" style="opacity:.8;margin-left:6px"></i></a>
+      <button class="fla-contact" aria-label="Contact us">Contact Us</button>
+
+      <!-- mobile menu button — we sync aria-expanded in JS -->
+      <button class="fla-menu-btn d-md-none ms-2" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#flaOffcanvas" aria-controls="flaOffcanvas" aria-expanded="false" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Offcanvas mobile menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="flaOffcanvas" aria-labelledby="flaOffcanvasLabel" style="background:linear-gradient(180deg, rgba(20,6,6,0.98), rgba(10,3,3,0.98));">
+    <div class="offcanvas-header">
+      <h5 id="flaOffcanvasLabel">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="index.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-house" style="font-size:1.4rem; color:white;"></i> Home
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="journey.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-clock" style="font-size:1.4rem; color:white;"></i> Journey
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="ourwork.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-compass" style="font-size:1.4rem; color:white;"></i> Explore
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="partner.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-wand-magic-sparkles" style="font-size:1.4rem; color:white;"></i> Partners
+</a>
+
+      <hr class="border-secondary">
+      <div class="d-grid gap-2 mt-3">
+        <a class="btn btn-outline-light" href="#"><i class="fa-solid fa-mobile-screen-button"></i> Get the App</a>
+        <button class="btn btn-danger" type="button">Contact Us</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- nav spacer -->
+  <div class="fla-nav-spacer" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <main role="main" aria-label="Main content">
+
+    <!-- FOUNDERS -->
+    <section id="founders" class="founders-section" aria-labelledby="founders-heading">
+      <div class="fla-wrap text-center">
+        <h2 id="founders-heading" class="fla-section-title">The Team — Founders & Developer</h2>
+        <p class="fla-subtitle text-muted-90" style="margin-bottom:18px">Core minds behind Flashoot — creators, product leads and engineering.</p>
+      </div>
+
+      <div class="founders-grid fla-wrap" role="list" aria-label="Founders list">
+        <article class="founder-card card-hover reveal" data-reveal role="listitem" tabindex="0" aria-label="Voleti Karthik — Managing Director">
+          <img class="founder-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Voleti Karthik photo" loading="lazy">
+          <div class="founder-meta">
+            <h3>Voleti Karthik</h3>
+            <p>Managing Director</p>
+            <span class="founder-bio">Vision & operations — leads growth, partnerships and product direction.</span>
+          </div>
+          <div class="glow"></div>
+        </article>
+
+        <article class="founder-card card-hover reveal" data-reveal role="listitem" tabindex="0" aria-label="Manikanta Bukka — Director Expansion">
+          <img class="founder-photo" src="https://images.unsplash.com/photo-1531123414780-f3b6b12f9b59?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="Manikanta Bukka photo" loading="lazy">
+          <div class="founder-meta">
+            <h3>Manikanta Bukka</h3>
+            <p>Director - Expansion</p>
+            <span class="founder-bio">Scaling cities & creator acquisition — builds local networks and operations.</span>
+          </div>
+          <div class="glow"></div>
+        </article>
+
+        <article class="founder-card card-hover reveal" data-reveal role="listitem" tabindex="0" aria-label="Shreyak Singh — Director Tech and Design">
+          <img class="founder-photo" src="https://images.unsplash.com/photo-1545996124-1a0a7c34d4b6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="Shreyak Singh photo" loading="lazy">
+          <div class="founder-meta">
+            <h3 style="color:var(--accent-1)">Shreyak Singh</h3>
+            <p style="background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;display:inline-block;padding:6px 10px;border-radius:999px;">Director - Tech & Design</p>
+            <span class="founder-bio">Product, design systems and engineering — builds the product and design language.</span>
+          </div>
+          <div class="glow"></div>
+        </article>
+      </div>
+    </section>
+
+
+
+
+
+    
+
+    <!-- JOURNEY (multi-card view, whole-view scroll) -->
+    <section id="journey" class="journey-section" aria-labelledby="journey-heading">
+      <div class="fla-wrap journey-inner">
+        <div style="text-align:center;margin-bottom:18px">
+          <div class="hero-pill" style="display:inline-flex"><i class="fa-solid fa-clock-rotate-left"></i> Our Journey</div>
+          <h2 id="journey-heading" style="font-size:2rem;margin-top:12px">From Vision to <span style="color:var(--accent-1)">Reality</span></h2>
+          <p style="color:rgba(255,255,255,0.78);max-width:920px;margin:8px auto">Follow our journey of innovation, growth and expansion across years. Use the arrows to move a full page of cards.</p>
+        </div>
+
+        <div class="carousel-viewport" aria-hidden="false">
+          <div id="journeyTrack" class="carousel-track" role="list" aria-label="Company timeline">
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="November 2023 — Team Formation">
+              <div class="meta">
+                <i class="fa-solid fa-users" aria-hidden="true" style="opacity:.88"></i>
+                <div class="date-pill">November 2023</div>
+              </div>
+              <h3>Team Formation</h3>
+              <p style="margin-top:10px">We formed our core team and started shaping the mission. Founders came together to build Flashoot's vision.</p>
+              <div class="glow"></div>
+            </article>
+
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="December 2023 — Research Phase">
+              <div class="meta">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <div class="date-pill">December 2023</div>
+              </div>
+              <h3>Research & UX</h3>
+              <p style="margin-top:10px">UX and product research shaped the first workflows and app experience for creators and brands.</p>
+              <div class="glow"></div>
+            </article>
+
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="February 2024 — First Prototype">
+              <div class="meta">
+                <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                <div class="date-pill">February 2024</div>
+              </div>
+              <h3>First Prototype</h3>
+              <p style="margin-top:10px">Built the first app prototype and ran pilot shoots — validated core product assumptions.</p>
+              <div class="glow"></div>
+            </article>
+
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="April 2024 — Fresh Start">
+              <div class="meta">
+                <i class="fa-solid fa-arrow-up-right-dots" aria-hidden="true"></i>
+                <div class="date-pill">April 2024</div>
+              </div>
+              <h3>Fresh Start</h3>
+              <p style="margin-top:10px">Iterated quickly, improved onboarding and started onboarding our first paying clients.</p>
+              <div class="glow"></div>
+            </article>
+
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="June 2024 — Expanded Cities">
+              <div class="meta">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <div class="date-pill">June 2024</div>
+              </div>
+              <h3>Expanded Cities</h3>
+              <p style="margin-top:10px">Launched in multiple cities and started receiving international inquiries.</p>
+              <div class="glow"></div>
+            </article>
+
+            <article class="carousel-card card-hover reveal" role="listitem" tabindex="0" aria-label="September 2024 — Growth & Recognition">
+              <div class="meta">
+                <i class="fa-solid fa-award" aria-hidden="true"></i>
+                <div class="date-pill">September 2024</div>
+              </div>
+              <h3>Growth & Recognition</h3>
+              <p style="margin-top:10px">Featured across industry publications and scaled our creator recruitment.</p>
+              <div class="glow"></div>
+            </article>
+          </div>
+
+          <!-- circular arrow buttons -->
+          <button id="journeyPrev" class="carousel-arrow left" aria-label="Previous timeline">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="journeyNext" class="carousel-arrow right" aria-label="Next timeline">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING chat -->
+  <button class="fla-chat" aria-label="Open chat" title="Chat with us" style="position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(255,36,66,0.14);z-index:1400;border:4px solid rgba(0,0,0,0.12);cursor:pointer">
+    <i class="fa-solid fa-comment-dots" style="color:#fff;font-size:20px"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer role="contentinfo" class="fla-footer" aria-labelledby="footer-heading">
+    <div class="fla-wrap">
+      <div class="fla-footer-grid" id="footer-heading">
+        <div>
+          <div class="brand">FLA<span style="color:#fff">SH</span>OOT</div>
+          <p style="color:rgba(255,255,255,0.8);margin-top:8px">Instant reels delivered with creative quality and lightning speed. Trusted by creators and brands.</p>
+          <div style="margin-top:12px">
+            <a class="fla-social" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="fla-social" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a class="fla-social" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="fla-social" href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Product</strong>
+          <a href="#features-title">Features</a>
+          <a href="#pricing-title">Pricing</a>
+          <a href="#faq-title">FAQ</a>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Company</strong>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Partner</a>
+        </div>
+
+        <div>
+          <strong style="display:block;margin-bottom:8px">Newsletter</strong>
+          <div class="fla-newsletter">
+            <form id="fla-newsletter-form" class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Thanks — newsletter signup demo.');">
+              <input aria-label="Your email" type="email" placeholder="Enter your email" required />
+              <button class="fla-primary" type="submit">Subscribe</button>
+            </form>
+            <small style="display:block;margin-top:8px;color:rgba(255,255,255,0.6)">We send occasional updates. No spam.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fla-bottom-bar" role="contentinfo" aria-label="Site copyright and links">
+        <small>© <span id="year"></span> FLA SHOOT — All rights reserved · <a href="#" rel="noopener">Privacy</a> · <a href="#" rel="noopener">Terms</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- Page script -->
+  <script defer>
+    (function(){
+      // Year
+      const yearEl = document.getElementById('year');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Nav spacer sizing
+      const nav = document.querySelector('.fla-navbar');
+      const spacer = document.querySelector('.fla-nav-spacer');
+      function setNavSpacer(){ if(nav && spacer) spacer.style.height = nav.getBoundingClientRect().height + 'px'; }
+      function debounce(fn, ms=120){let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a), ms);} }
+      window.addEventListener('load', setNavSpacer);
+      window.addEventListener('resize', debounce(setNavSpacer,120));
+
+      // Close offcanvas on link click
+      document.querySelectorAll('.offcanvas a').forEach(a=>{
+        a.addEventListener('click', ()=> {
+          const off = document.querySelector('.offcanvas.show');
+          if(off) bootstrap.Offcanvas.getInstance(off)?.hide();
+        });
+      });
+
+      // Reveal on scroll
+      const reveals = document.querySelectorAll('[data-reveal]');
+      if('IntersectionObserver' in window && reveals.length){
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              entry.target.classList.add('inview');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {threshold: 0.12});
+        reveals.forEach(r => io.observe(r));
+      } else {
+        reveals.forEach(r => r.classList.add('inview'));
+      }
+
+      // Glow effect
+      document.querySelectorAll('.card-hover').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty('--x', x + '%');
+          card.style.setProperty('--y', y + '%');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--x', '50%');
+          card.style.setProperty('--y', '50%');
+        });
+      });
+
+      /* JOURNEY: page-scroll by viewport width */
+      const track = document.getElementById('journeyTrack');
+      const prevBtn = document.getElementById('journeyPrev');
+      const nextBtn = document.getElementById('journeyNext');
+
+      function updateJourneyControls(){
+        if(!track || !prevBtn || !nextBtn) return;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if(maxScroll <= 4){
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+          return;
+        } else {
+          prevBtn.style.display = '';
+          nextBtn.style.display = '';
+        }
+        const atStart = track.scrollLeft <= 4;
+        const atEnd = track.scrollLeft >= (maxScroll - 4);
+        prevBtn.disabled = atStart;
+        nextBtn.disabled = atEnd;
+        prevBtn.setAttribute('aria-disabled', String(atStart));
+        nextBtn.setAttribute('aria-disabled', String(atEnd));
+      }
+
+      function scrollJourneyPage(direction = 1){
+        if(!track) return;
+        const page = track.clientWidth; // viewport width (one page)
+        track.scrollBy({ left: page * direction, behavior: 'smooth' });
+      }
+
+      if(track){
+        // update controls on scroll/resize
+        let t;
+        track.addEventListener('scroll', ()=> { clearTimeout(t); t=setTimeout(updateJourneyControls, 80); });
+        window.addEventListener('resize', debounce(()=> {
+          updateJourneyControls();
+        }, 140));
+      }
+
+      prevBtn?.addEventListener('click', ()=> scrollJourneyPage(-1));
+      nextBtn?.addEventListener('click', ()=> scrollJourneyPage(1));
+
+      // keyboard support on viewport
+      const viewport = track?.closest('.carousel-viewport');
+      if(viewport){
+        viewport.tabIndex = 0;
+        viewport.addEventListener('keydown', (e)=>{
+          if(e.key === 'ArrowLeft'){ e.preventDefault(); scrollJourneyPage(-1); }
+          if(e.key === 'ArrowRight'){ e.preventDefault(); scrollJourneyPage(1); }
+        });
+      }
+
+      // init controls after load
+      window.addEventListener('load', ()=> {
+        setTimeout(updateJourneyControls, 60);
+      });
+
+    })();
+  </script>
+</body>
+</html>

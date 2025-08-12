@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLA SHOOT — Discover (Clean Video Slider)</title>
+  <meta name="description" content="FLA SHOOT — Discover reels in a clean, borderless slider." />
+  <meta name="theme-color" content="#1a0508">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =============================
+       Theme + original navbar/footer preserved.
+       Slider & filter upgrades added below.
+       ============================= */
+    :root{
+      --accent-1:#ff2442;
+      --accent-2:#ff586d;
+      --black-1:#070707;
+      --glass: rgba(22,10,10,0.48);
+      --muted: rgba(255,255,255,0.92);
+      --card-border: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --max-w:1240px;
+      --footer-icon-size:48px;
+    }
+
+    html { scroll-behavior: smooth; }
+    html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;color:#fff;-webkit-font-smoothing:antialiased;}
+    body{
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(139, 69, 19, 0.15), transparent 35%),
+        radial-gradient(600px 260px at 90% 20%, rgba(165, 42, 42, 0.12), transparent 40%),
+        radial-gradient(400px 200px at 50% 80%, rgba(128, 0, 32, 0.08), transparent 50%),
+        linear-gradient(135deg, #2c0a0a 0%, #4a0e1a 25%, #5c1420 50%, #3d0c14 75%, #1a0508 100%);
+      background-attachment: fixed;
+      min-height:100vh;
+      line-height:1.36;
+    }
+
+    .fla-wrap{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    a:focus,button:focus{outline:3px solid rgba(255,36,66,0.14);outline-offset:3px;border-radius:8px}
+
+    /* --- NAV (kept identical to original code provided) --- */
+    .fla-navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1400;
+      background: rgba(44, 10, 10, 0.75);
+      backdrop-filter: blur(18px) saturate(110%);-webkit-backdrop-filter: blur(18px) saturate(110%);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    }
+    .fla-inner{max-width:var(--max-w);margin:0 auto;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .fla-logo{font-weight:900;color:var(--accent-1);letter-spacing:1px;font-size:1.15rem;flex:0 0 auto}
+    .fla-icon-rail{display:flex;align-items:center;justify-content:center;gap:16px;flex:1 1 auto;pointer-events:auto;}
+    .fla-nav-link{display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.92);font-size:20px;padding:6px 10px;border-radius:8px;text-decoration:none;transition: color .14s ease, transform .14s ease}
+    .fla-nav-link:hover,.fla-nav-link:focus{ color:var(--accent-1); transform:translateY(-3px); }
+    .fla-nav-sep{width:1px;height:22px;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 6px}
+    .fla-nav-link.selected{ color:var(--accent-1); box-shadow:0 8px 24px rgba(255,36,66,0.06); transform:translateY(-3px); }
+
+    .fla-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .fla-getapp{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);background:transparent;font-weight:700}
+    .fla-contact{padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:none;color:#fff;font-weight:800}
+    .fla-menu-btn{background:transparent;border:0;color:rgba(255,255,255,0.95);font-size:20px;padding:6px}
+    .fla-nav-spacer{height:76px}
+    @media(max-width:767.98px){ .fla-icon-rail{display:none} }
+
+    /* --- Footer (kept identical to original code provided) --- */
+    .fla-footer {
+      background: linear-gradient(180deg, #1a0508 0%, #000000 100%);
+      color: rgba(255,255,255,0.92);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.8);
+      padding-top:40px;
+      padding-bottom:18px;
+    }
+    .fla-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    .fla-footer .brand{font-weight:900;color:var(--accent-1);font-size:1.15rem}
+    .fla-footer .links a{display:block;color:rgba(255,255,255,0.88);margin:8px 0;text-decoration:none}
+    .fla-newsletter{background:transparent;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .fla-newsletter input{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:10px;border-radius:8px;width:100%}
+    .fla-social a{display:inline-flex;align-items:center;justify-content:center;width:var(--footer-icon-size);height:var(--footer-icon-size);border-radius:10px;background:rgba(255,255,255,0.02);margin-right:8px;color:#fff;text-decoration:none;font-size:22px;transition:transform .12s, box-shadow .12s}
+    .fla-social a:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+
+    .fla-bottom-bar{background:#000;border-top:1px solid rgba(255,255,255,0.02);padding:12px 20px;text-align:center;color:rgba(255,255,255,0.6);margin-top:18px}
+
+    /* ========== Discover Slider (clean, borderless) ========== */
+    .fla-discover-section{padding:56px 0 90px}
+    .fla-section-title{font-weight:800;font-size:clamp(1.4rem,3vw,2.6rem);text-align:center;margin-bottom:6px}
+    .discover-sub{color:rgba(255,255,255,0.88);text-align:center;margin-bottom:18px}
+    .discover-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+    .discover-pill{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.9);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;user-select:none}
+    .discover-pill.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff}
+
+    .fla-discover-slider{position:relative;margin-top:20px}
+    .fla-slider-viewport{overflow:hidden;border-radius:var(--radius);outline:none}
+    .fla-slider-track{display:flex;gap:18px;padding:6px 8px;scroll-snap-type:x mandatory;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+    .fla-slider-track::-webkit-scrollbar{display:none}
+
+    /* slides: full-bleed videos, no borders or meta text */
+    .fla-slide{flex:0 0 34%;min-width:300px;max-width:480px;scroll-snap-align:start;padding:0;border-radius:var(--radius);background:transparent;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;min-height:520px}
+    @media(max-width:1000px){ .fla-slide{flex:0 0 48%} }
+    @media(max-width:640px){ .fla-slide{flex:0 0 86%} }
+
+    .fla-embed-slot{width:100%;height:520px;border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+    .fla-embed-slot iframe,
+    .fla-embed-slot video,
+    .fla-embed-slot blockquote.instagram-media{
+      width:100%;height:100%;border-radius:inherit;border:0;display:block;object-fit:cover;
+    }
+
+    .embed-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.2));color:rgba(255,255,255,0.8);font-weight:700;padding:12px;text-align:center}
+
+    .fla-slider-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:40;border-radius:50%;width:64px;height:64px;border:0;background:rgba(0,0,0,0.25);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+    .fla-slider-btn.prev{left:18px}
+    .fla-slider-btn.next{right:18px}
+    @media(max-width:640px){ .fla-slider-btn{width:48px;height:48px;font-size:16px} }
+
+    .fla-slider-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+    .fla-slider-dots button{width:44px;height:8px;border-radius:999px;background:rgba(255,255,255,0.12);border:0;cursor:pointer}
+    .fla-slider-dots button.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2))}
+
+    .fla-slider-track.dragging{cursor:grabbing}
+
+    /* hidden helper */
+    .fla-slide.hidden{display:none !important}
+
+    /* no-results overlay (shown when filter returns zero) */
+    .no-results{display:none;margin-top:18px;text-align:center;color:rgba(255,255,255,0.82)}
+    .no-results.visible{display:block}
+
+    /* small accessibility */
+    .fla-slider-viewport:focus{outline:3px solid rgba(255,36,66,0.12);outline-offset:6px;border-radius:12px}
+  </style>
+</head>
+<body id="top">
+
+    <!-- NAV -->
+  <header class="fla-navbar" role="banner" aria-label="Top Navigation">
+  <div class="fla-inner">
+    <!-- Logo: full page navigation (not just fragment) -->
+    <a class="fla-logo" href="index.html" onclick="window.location=this.href; return true;" aria-label="FLA SHOOT home" title="Home">FLA<span class="second">SH</span>OOT</a>
+
+    <!-- center icon rail (desktop) — pages first, section anchors point to index.html#
+         Each link uses an onclick guard to force full navigation if another script intercepts clicks -->
+    <nav class="fla-icon-rail d-none d-md-flex" role="navigation" aria-label="Primary">
+      <a class="fla-nav-link" href="index.html" onclick="window.location=this.href; return true;" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="journey.html" onclick="window.location=this.href; return true;" aria-label="Journey" title="Journey"><i class="fa-solid fa-clock"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="ourwork.html" onclick="window.location=this.href; return true;" aria-label="Explore" title="Explore"><i class="fa-solid fa-compass"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="partner.html" onclick="window.location=this.href; return true;" aria-label="Partners" title="Partners"><i class="fa-solid fa-star"></i></a>
+  
+    </nav>
+
+    <!-- right actions (logo & icon rail alignment kept consistent with .fla-inner) -->
+    <div class="fla-actions">
+      <a class="fla-getapp d-none d-sm-inline-flex" href="#" aria-label="Get the App"><i class="fa-solid fa-mobile-screen-button"></i> Get the App <i class="fa-solid fa-chevron-right" style="opacity:.8;margin-left:6px"></i></a>
+      <button class="fla-contact" aria-label="Contact us">Contact Us</button>
+
+      <!-- mobile menu button — we sync aria-expanded in JS -->
+      <button class="fla-menu-btn d-md-none ms-2" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#flaOffcanvas" aria-controls="flaOffcanvas" aria-expanded="false" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Offcanvas mobile menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="flaOffcanvas" aria-labelledby="flaOffcanvasLabel" style="background:linear-gradient(180deg, rgba(20,6,6,0.98), rgba(10,3,3,0.98));">
+    <div class="offcanvas-header">
+      <h5 id="flaOffcanvasLabel">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="index.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-house" style="font-size:1.4rem; color:white;"></i> Home
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="journey.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-clock" style="font-size:1.4rem; color:white;"></i> Journey
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="ourwork.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-compass" style="font-size:1.4rem; color:white;"></i> Explore
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="partner.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-wand-magic-sparkles" style="font-size:1.4rem; color:white;"></i> Partners
+</a>
+
+      <hr class="border-secondary">
+      <div class="d-grid gap-2 mt-3">
+        <a class="btn btn-outline-light" href="#"><i class="fa-solid fa-mobile-screen-button"></i> Get the App</a>
+        <button class="btn btn-danger" type="button">Contact Us</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fla-nav-spacer" aria-hidden="true"></div>
+
+  <!-- =========================
+       DISCOVER SECTION (main content)
+       - Full working slider, borderless video view
+       - Filters (category buttons) work and update visible slides + dots
+       - Lazy-load templates + instagram embed script injection
+       ========================= -->
+  <main role="main" aria-label="Main content" class="fla-discover-section" style="min-height:60vh;">
+    <div class="fla-wrap">
+      <h2 class="fla-section-title">Discover with <span style="color:var(--accent-1)">Vibe</span></h2>
+      <p class="discover-sub">A clean, borderless reel view — only the video is visible.</p>
+
+      <!-- Category toolbar (data-filter values are lower-case keys) -->
+      <div class="discover-pills" role="toolbar" aria-label="Categories">
+        <button class="discover-pill active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="discover-pill" type="button" data-filter="events" aria-pressed="false">Events & Weddings</button>
+        <button class="discover-pill" type="button" data-filter="car" aria-pressed="false">Car Delivery</button>
+        <button class="discover-pill" type="button" data-filter="celebrities" aria-pressed="false">Celebrities</button>
+        <button class="discover-pill" type="button" data-filter="outfit" aria-pressed="false">Outfit Shoots</button>
+        <button class="discover-pill" type="button" data-filter="concerts" aria-pressed="false">Concerts</button>
+        <button class="discover-pill" type="button" data-filter="decor" aria-pressed="false">Decor & Interiors</button>
+        <button class="discover-pill" type="button" data-filter="caterers" aria-pressed="false">Caterers</button>
+      </div>
+
+      <section class="fla-discover-slider" data-autoplay="false" data-interval="4200" aria-label="Reels carousel">
+        <button class="fla-slider-btn prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <div class="fla-slider-viewport" tabindex="0" aria-roledescription="carousel">
+          <div class="fla-slider-track" role="list">
+
+            <!-- Each slide must have data-categories with comma-separated keys (lowercase) -->
+            <article class="fla-slide" role="listitem" aria-label="Reel slide 1" data-categories="events,weddings,outfit">
+              <div class="fla-embed-slot">
+                <div class="embed-placeholder">Loading video…</div>
+                <template class="embed-template">
+                  <!-- Demo: HTML5 video sample (replace data-src with your MP4 or use Instagram blockquote) -->
+                  <video
+                    playsinline
+                    muted
+                    loop
+                    controls
+                    preload="none"
+                    poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c0b7e7b9c6d6a4b9d1c03b3d488e6b9"
+                    data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  ></video>
+                </template>
+              </div>
+            </article>
+
+            <article class="fla-slide" role="listitem" aria-label="Reel slide 2" data-categories="outfit,celebrities">
+              <div class="fla-embed-slot">
+                <div class="embed-placeholder">Loading video…</div>
+                <template class="embed-template">
+                  <video
+                    playsinline
+                    muted
+                    loop
+                    controls
+                    preload="none"
+                    poster="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=b3b6c2a2d6f6e6f3d4a3b2c1a0e8d2c7"
+                    data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  ></video>
+                </template>
+              </div>
+            </article>
+
+            <article class="fla-slide" role="listitem" aria-label="Reel slide 3" data-categories="events,decor">
+              <div class="fla-embed-slot">
+                <div class="embed-placeholder">Loading iframe…</div>
+                <template class="embed-template">
+                  <!-- iframe demo (YouTube). Replace template with Instagram blockquote if you prefer Instagram embeds. -->
+                  <iframe
+                    src="https://www.youtube.com/embed/YE7VzlLtp-4?rel=0&showinfo=0"
+                    title="Demo video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    loading="lazy"
+                  ></iframe>
+                </template>
+              </div>
+            </article>
+
+            <article class="fla-slide" role="listitem" aria-label="Reel slide 4" data-categories="concerts,caterers">
+              <div class="fla-embed-slot">
+                <div class="embed-placeholder">Loading embed…</div>
+                <template class="embed-template">
+                  <!-- Instagram blockquote example for Instagram Reels (replace the permalink with your reel's public URL) -->
+                  <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CuX-example/" data-instgrm-version="14" style="margin:0; padding:0;">
+                    <a href="https://www.instagram.com/reel/CuX-example/"></a>
+                  </blockquote>
+                </template>
+              </div>
+            </article>
+
+            <!-- Add more slides here, always include data-categories attribute -->
+          </div>
+        </div>
+
+        <button class="fla-slider-btn next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <div class="fla-slider-dots" role="tablist" aria-label="Slide dots"></div>
+      </section>
+
+      <div class="no-results" id="noResults">No reels found for this category.</div>
+    </div>
+  </main>
+
+  <!-- Footer (identical to user's original footer) -->
+  <footer role="contentinfo" class="fla-footer" aria-labelledby="footer-heading">
+    <div class="fla-wrap">
+      <div class="fla-footer-grid" id="footer-heading">
+        <div>
+          <div class="brand">FLA<span style="color:#fff">SH</span>OOT</div>
+          <p style="color:rgba(255,255,255,0.8);margin-top:8px">Instant reels delivered with creative quality and lightning speed. Trusted by creators and brands.</p>
+          <div style="margin-top:12px">
+            <a class="fla-social" href="#" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-instagram"></i></a>
+            <a class="fla-social" href="#" aria-label="YouTube" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-youtube"></i></a>
+            <a class="fla-social" href="#" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;margin-right:20px;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="fla-social" href="#" aria-label="X (Twitter)" style="display:inline-flex;align-items:center;justify-content:center;margin-right:0;color:#ffffff;text-decoration:none;font-size:32px;font-weight:600;transition:all .3s ease;"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Product</strong>
+          <a href="#features-title">Features</a>
+          <a href="#pricing-title">Pricing</a>
+          <a href="#faq-title">FAQ</a>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Company</strong>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Partner</a>
+        </div>
+
+        <div>
+          <strong style="display:block;margin-bottom:8px">Newsletter</strong>
+          <div class="fla-newsletter">
+            <form id="fla-newsletter-form" class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Thanks — newsletter signup demo.');">
+              <input aria-label="Your email" type="email" placeholder="Enter your email" required />
+              <button class="fla-primary" type="submit">Subscribe</button>
+            </form>
+            <small style="display:block;margin-top:8px;color:rgba(255,255,255,0.6)">We send occasional updates. No spam.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fla-bottom-bar" role="contentinfo" aria-label="Site copyright and links">
+        <small>© <span id="year"></span> FLA SHOOT — All rights reserved · <a href="#" rel="noopener">Privacy</a> · <a href="#" rel="noopener">Terms</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (defer) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- FULL slider + filter JS -->
+  <script>
+  (function () {
+    /* Plan / approach (in-code):
+       1. Preserve original navbar & footer from user's code.
+       2. Make category buttons interactive (filter slides by data-categories).
+       3. Rebuild dots & intersection observer based on visible slides so slider navigation works correctly after filtering.
+       4. Lazy-load slide templates (HTML5 video, iframe, Instagram blockquote). Inject Instagram embed.js only if needed.
+       5. Provide pointer drag, keyboard nav, autoplay (optional), and accessible controls.
+    */
+
+    // Footer year + nav spacer (same behavior as before)
+    const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
+    const nav = document.querySelector('.fla-navbar');
+    const spacer = document.querySelector('.fla-nav-spacer');
+    function setNavSpacer() { if (nav && spacer) spacer.style.height = nav.getBoundingClientRect().height + 'px'; }
+    window.addEventListener('load', setNavSpacer);
+    window.addEventListener('resize', function () { setTimeout(setNavSpacer, 80); });
+
+    // Offcanvas close on nav click (original behavior)
+    document.querySelectorAll('.offcanvas a').forEach(a => {
+      a.addEventListener('click', () => {
+        const off = document.querySelector('.offcanvas.show');
+        if (off) bootstrap.Offcanvas.getInstance(off)?.hide();
+      });
+    });
+
+    // Slider & filter logic
+    function initDiscover() {
+      const sliderRoot = document.querySelector('.fla-discover-slider');
+      if (!sliderRoot) return;
+
+      const track = sliderRoot.querySelector('.fla-slider-track');
+      const slidesAll = Array.from(track.querySelectorAll('.fla-slide'));
+      const prevBtn = sliderRoot.querySelector('.fla-slider-btn.prev');
+      const nextBtn = sliderRoot.querySelector('.fla-slider-btn.next');
+      const dotsWrap = sliderRoot.querySelector('.fla-slider-dots');
+      const noResultsEl = document.getElementById('noResults');
+      const pillButtons = Array.from(document.querySelectorAll('.discover-pill'));
+      const autoplay = sliderRoot.dataset.autoplay === 'true';
+      const interval = parseInt(sliderRoot.dataset.interval || 4200, 10);
+
+      let visibleSlides = [];      // current visible slides (DOM nodes)
+      let current = 0;             // index inside visibleSlides
+      let dots = [];               // dot buttons array
+      let autoTimer = null;
+      let io = null;               // IntersectionObserver
+
+      // Create Instagram script injector
+      let igScriptInjected = false;
+      function ensureInstagramScript() {
+        if (igScriptInjected) return;
+        igScriptInjected = true;
+        const s = document.createElement('script');
+        s.async = true; s.defer = true; s.src = "//www.instagram.com/embed.js";
+        document.body.appendChild(s);
+      }
+
+      // Helper: get categories array from data-categories attribute
+      function getCategories(slide) {
+        const raw = (slide.getAttribute('data-categories') || '').trim().toLowerCase();
+        if (!raw) return [];
+        return raw.split(',').map(s => s.trim()).filter(Boolean);
+      }
+
+      // Apply filter: show/hide slides, rebuild dots & observer
+      function applyFilter(filterKey) {
+        // Normalization
+        if (!filterKey) filterKey = 'all';
+        filterKey = String(filterKey).toLowerCase();
+
+        slidesAll.forEach(slide => {
+          if (filterKey === 'all') {
+            slide.classList.remove('hidden');
+          } else {
+            const cats = getCategories(slide);
+            if (cats.includes(filterKey)) slide.classList.remove('hidden');
+            else slide.classList.add('hidden');
+          }
+        });
+
+        // Rebuild visible slides and UI
+        rebuildVisibleState();
+      }
+
+      // Build visibleSlides array, rebuild dots, reset observer
+      function rebuildVisibleState() {
+        visibleSlides = slidesAll.filter(s => !s.classList.contains('hidden'));
+        // Show/hide no results message
+        if (visibleSlides.length === 0) {
+          noResultsEl.classList.add('visible');
+        } else {
+          noResultsEl.classList.remove('visible');
+        }
+
+        // Rebuild dots
+        dotsWrap.innerHTML = '';
+        dots = [];
+        visibleSlides.forEach((s, i) => {
+          const b = document.createElement('button');
+          b.setAttribute('aria-label', 'Go to reel ' + (i + 1));
+          b.type = 'button';
+          if (i === 0) b.classList.add('active');
+          b.addEventListener('click', () => { goTo(i); pauseAuto(); });
+          dotsWrap.appendChild(b);
+          dots.push(b);
+        });
+
+        // Reset current index to 0 (or keep if current slide still visible)
+        if (visibleSlides.length === 0) {
+          current = 0;
+        } else {
+          // If current slide is still in visibleSlides, preserve index
+          const currentSlide = visibleSlides[current];
+          const maybeIndex = visibleSlides.indexOf(currentSlide);
+          if (maybeIndex === -1) current = 0;
+          else current = Math.max(0, maybeIndex);
+        }
+
+        updateObserver();
+        // Scroll to the current slide to keep UI in sync
+        if (visibleSlides.length > 0) goTo(current, {instant: true});
+      }
+
+      // IntersectionObserver setup to lazy-load visible slides only
+      function updateObserver() {
+        if (io) { io.disconnect(); io = null; }
+        io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              loadSlide(entry.target);
+            }
+          });
+        }, { root: track, rootMargin: '0px', threshold: 0.45 });
+
+        visibleSlides.forEach(s => io.observe(s));
+      }
+
+      // Inject the template content into slide's embed slot
+      function loadSlide(slide) {
+        const slot = slide.querySelector('.fla-embed-slot');
+        if (!slot || slot.dataset.loaded === 'true') return;
+        const tpl = slide.querySelector('template.embed-template');
+        if (!tpl) { slot.dataset.loaded = 'true'; return; }
+        const clone = tpl.content.cloneNode(true);
+        // Detect instagram blockquote and ensure script injection
+        if (clone.querySelector && clone.querySelector('.instagram-media')) ensureInstagramScript();
+
+        // Clear placeholder and append content
+        slot.innerHTML = '';
+        slot.appendChild(clone);
+        slot.dataset.loaded = 'true';
+
+        // If a video element with data-src exists, wire it up
+        const vid = slot.querySelector('video[data-src]');
+        if (vid) {
+          const src = vid.getAttribute('data-src');
+          if (src) {
+            vid.src = src;
+            // Don't force playback — provide controls. Try muted autoplay if allowed:
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.load();
+            // attempt autoplay silently if permitted (optional)
+            vid.play?.().catch(()=>{/* autoplay blocked — fine */});
+          }
+        }
+      }
+
+      // Scroll to a visible slide index
+      function goTo(idx, opts = {}) {
+        if (visibleSlides.length === 0) return;
+        idx = Math.max(0, Math.min(idx, visibleSlides.length - 1));
+        const slide = visibleSlides[idx];
+        if (!slide) return;
+        const padLeft = parseInt(getComputedStyle(track).paddingLeft || 0, 10) || 0;
+        const left = slide.offsetLeft - track.offsetLeft - padLeft;
+        if (opts.instant) track.scrollLeft = left;
+        else track.scrollTo({ left, behavior: 'smooth' });
+        current = idx;
+        updateDots();
+        // Ensure neighbors are loaded
+        lazyLoadNeighbors(current);
+      }
+
+      function updateDots() {
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function lazyLoadNeighbors(index) {
+        [index - 1, index, index + 1].forEach(i => {
+          if (i >= 0 && i < visibleSlides.length) loadSlide(visibleSlides[i]);
+        });
+      }
+
+      // Prev / Next buttons
+      prevBtn.addEventListener('click', () => { goTo(current - 1); pauseAuto(); });
+      nextBtn.addEventListener('click', () => { goTo(current + 1); pauseAuto(); });
+
+      // Pointer drag to scroll
+      let isDown = false, startX = 0, startScroll = 0;
+      track.addEventListener('pointerdown', (e) => {
+        isDown = true; track.classList.add('dragging');
+        startX = e.pageX; startScroll = track.scrollLeft;
+        try { track.setPointerCapture(e.pointerId); } catch (e) { /* ignore */ }
+        pauseAuto();
+      });
+      track.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        track.scrollLeft = startScroll - dx;
+      });
+      track.addEventListener('pointerup', (e) => { isDown = false; track.classList.remove('dragging'); try { track.releasePointerCapture(e.pointerId);} catch(e){} });
+      track.addEventListener('pointercancel', () => { isDown = false; track.classList.remove('dragging'); });
+
+      // Keyboard navigation across visible slides
+      sliderRoot.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); pauseAuto(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); pauseAuto(); }
+      });
+
+      // Scroll detection: determine nearest visible slide after scroll
+      let scrollTimer = null;
+      track.addEventListener('scroll', () => {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const left = track.scrollLeft;
+          let best = 0, bestDist = Infinity;
+          visibleSlides.forEach((s, i) => {
+            const d = Math.abs(s.offsetLeft - track.offsetLeft - left);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          current = best;
+          updateDots();
+        }, 120);
+      });
+
+      // Autoplay functions
+      function startAuto() {
+        if (!autoplay) return;
+        stopAuto();
+        autoTimer = setInterval(() => {
+          if (visibleSlides.length === 0) return;
+          goTo((current + 1) % visibleSlides.length);
+        }, interval);
+      }
+      function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+      function pauseAuto() { stopAuto(); }
+
+      sliderRoot.addEventListener('mouseenter', pauseAuto);
+      sliderRoot.addEventListener('mouseleave', () => { if (autoplay) startAuto(); });
+      sliderRoot.addEventListener('focusin', pauseAuto);
+
+      // Filter button wiring
+      pillButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-filter') || 'all';
+          // Set active states
+          pillButtons.forEach(p => {
+            const isActive = p === btn;
+            p.classList.toggle('active', isActive);
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          applyFilter(key);
+          pauseAuto();
+        });
+      });
+
+      // Public initialisation steps:
+      // 1) initialize visible slides (all)
+      // 2) set up observer + dots + lazy-load initial neighbors
+      function initial() {
+        // remove any leftover hidden flags
+        slidesAll.forEach(s => s.classList.remove('hidden'));
+        rebuildVisibleState();
+        // Preload current & neighbors
+        lazyLoadNeighbors(current);
+        if (autoplay) startAuto();
+      }
+
+      // Pause/resume on visibility change (optional)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAuto(); else if (autoplay) startAuto();
+      });
+
+      // Start
+      initial();
+
+      // Expose for debugging (optional)
+      sliderRoot._fla = {
+        applyFilter, goTo, startAuto, stopAuto, visibleSlides
+      };
+    }
+
+    // Init when DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDiscover);
+    } else initDiscover();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLA SHOOT — Join Creator Network</title>
+  <meta name="description" content="FLA SHOOT — Shoot, edit, and deliver reels in minutes. Join our creator network." />
+  <meta name="theme-color" content="#1a0508">
+
+  <!-- Performance / fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* Global fixes for layout + box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+    html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;color:#fff;-webkit-font-smoothing:antialiased;}
+    /* avoid accidental horizontal scroll that makes nav appear extended */
+    html, body { overflow-x: hidden; }
+
+    :root{
+      --accent-1:#ff2442;
+      --accent-2:#ff586d;
+      --black-1:#070707;
+      --glass: rgba(22,10,10,0.48);
+      --muted: rgba(255,255,255,0.92);
+      --card-border: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --max-w:1240px;
+      --footer-icon-size:56px;
+    }
+
+    body{
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(139, 69, 19, 0.15), transparent 35%),
+        radial-gradient(600px 260px at 90% 20%, rgba(165, 42, 42, 0.12), transparent 40%),
+        radial-gradient(400px 200px at 50% 80%, rgba(128, 0, 32, 0.08), transparent 50%),
+        linear-gradient(135deg, #2c0a0a 0%, #4a0e1a 25%, #5c1420 50%, #3d0c14 75%, #1a0508 100%);
+      background-attachment: fixed;
+      min-height:100vh;
+      line-height:1.36;
+    }
+
+    .fla-wrap{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+
+    a:focus,button:focus{outline:3px solid rgba(255,36,66,0.14);outline-offset:3px;border-radius:8px}
+
+    /* NAV (preserve look) - fix alignment and overflow problems */
+    .fla-navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1400;
+      background: rgba(44, 10, 10, 0.75);
+      backdrop-filter: blur(18px) saturate(110%);-webkit-backdrop-filter: blur(18px) saturate(110%);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      /* ensure no extra width is produced by children */
+      overflow: visible;
+    }
+
+    /* use same padding & max-width as .fla-wrap so everything lines up */
+    .fla-inner{
+      width:100%;
+      max-width:var(--max-w);
+      margin:0 auto;
+      padding:12px 20px; /* match .fla-wrap horizontal padding */
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      box-sizing:border-box;
+    }
+
+    .fla-logo{font-weight:900;color:var(--accent-1);letter-spacing:1px;font-size:1.15rem;flex:0 0 auto}
+
+    /* icon rail: allow shrinking to prevent pushing container wider */
+    .fla-icon-rail{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      flex:1 1 1;
+      min-width:0; /* critical so inner content can shrink */
+      pointer-events:auto;
+      overflow:visible;
+    }
+
+    /* force nav-link icons to not expand container and give a uniform hit area */
+    .fla-nav-link{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:rgba(255,255,255,0.92);
+      font-size:20px;
+      padding:8px;
+      border-radius:10px;
+      text-decoration:none;
+      transition: color .14s ease, transform .14s ease;
+      width:44px;
+      height:44px;
+      min-width:44px;
+      min-height:44px;
+      box-sizing:border-box;
+      white-space:nowrap;
+    }
+    .fla-nav-link i{font-size:18px}
+    .fla-nav-link:hover,.fla-nav-link:focus{ color:var(--accent-1); transform:translateY(-3px); }
+
+    .fla-nav-sep{width:1px;height:22px;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 6px}
+    .fla-nav-link.selected{ color:var(--accent-1); box-shadow:0 8px 24px rgba(255,36,66,0.06); transform:translateY(-3px); }
+
+    .fla-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .fla-getapp{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);background:transparent;font-weight:700;white-space:nowrap}
+    .fla-contact{padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:none;color:#fff;font-weight:800}
+    .fla-menu-btn{background:transparent;border:0;color:rgba(255,255,255,0.95);font-size:20px;padding:6px}
+    .fla-nav-spacer{height:76px}
+
+    @media(max-width:767.98px){ .fla-icon-rail{display:none} }
+
+    /* HERO (unchanged visuals) */
+    .fla-hero{padding:120px 0 80px;min-height:72vh;display:flex;align-items:center;justify-content:center;position:relative;text-align:center}
+    .fla-hero-inner{display:flex;flex-direction:column;gap:18px;width:100%;max-width:980px;margin:0 auto;padding:0 18px;align-items:center}
+    .hero-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.92);font-weight:700}
+    .hero-pill i{color:var(--accent-1)}
+    .fla-headline{font-weight:900;color:#fff;font-size:clamp(2.2rem,7.5vw,4.8rem);line-height:0.95;margin:6px 0;text-shadow:0 10px 30px rgba(0,0,0,0.12)}
+    .fla-headline .accent-line{display:block;color:var(--accent-1);margin-top:6px}
+    .hero-description{max-width:760px;margin-top:28px;color:rgba(255,255,255,0.92);font-weight:600;line-height:1.7;text-align:left}
+    .fla-hero-inner::before{content:"";position:absolute;left:50%;top:36%;transform:translate(-50%,-40%);width:760px;height:420px;border-radius:50%;background:radial-gradient(circle at center, rgba(255,36,66,0.06) 0%, rgba(0,0,0,0) 45%);z-index:-1}
+
+    /* Who grid, testimonials, forms, FAQ, footer preserved from original file */
+    .who-section{padding:56px 0}
+    .who-head{max-width:920px;margin:0 auto;text-align:center}
+    .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:26px auto}
+    .who-card{padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(44,10,10,0.10));border:1px solid rgba(255,255,255,0.03);display:flex;gap:16px;align-items:flex-start}
+    .who-card .who-icon{width:72px;height:72px;border-radius:14px;background:linear-gradient(180deg, rgba(255,36,66,0.06), rgba(0,0,0,0.06));display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--accent-1);flex:0 0 72px}
+    .who-card h4{margin:0 0 8px;font-weight:800}
+    .who-card p{margin:0;color:rgba(255,255,255,0.85)}
+    @media(max-width:1000px){ .who-grid{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:600px){ .who-grid{grid-template-columns:1fr} .hero-description{text-align:center} }
+
+    .testimonials{padding:56px 0;background:transparent}
+    .test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px;margin:22px auto}
+    .test-card{padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(44, 10, 10, 0.14));border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+    .test-quote{font-style:italic;color:rgba(255,255,255,0.95);line-height:1.6;margin-bottom:14px}
+    .test-meta{display:flex;gap:12px;align-items:center}
+    .test-meta img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,36,66,0.08)}
+    .test-meta .name{font-weight:800}
+    .test-meta .role{color:rgba(255,255,255,0.75);font-size:.95rem}
+    @media(max-width:800px){ .test-grid{grid-template-columns:1fr} }
+
+    .apply-section{padding:60px 0;background:transparent}
+    .apply-box{max-width:860px;margin:18px auto;padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(44,10,10,0.12));border:1px solid rgba(255,255,255,0.03)}
+    .form-row-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .form-row-grid .full{grid-column:1/-1}
+    .apply-box input,.apply-box textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:#fff;width:100%}
+    .apply-box label{display:block;margin-bottom:6px;font-weight:700}
+    .apply-cta{display:flex;justify-content:flex-end;margin-top:12px}
+    @media(max-width:700px){ .form-row-grid{grid-template-columns:1fr} .apply-cta{justify-content:center} }
+
+    .faq-section{padding:56px 0}
+    .faq-title{max-width:860px;margin:0 auto 18px;text-align:center}
+    .accordion .accordion-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));border:1px solid rgba(255,255,255,0.03);border-radius:12px;margin-bottom:12px}
+    .accordion-button{background:transparent;color:#fff;padding:18px 20px;font-weight:800}
+    .accordion-body{color:rgba(255,255,255,0.92);padding:16px 20px}
+
+    /* Footer — make social icons white, larger and with consistent hit area */
+    .fla-footer{background: linear-gradient(180deg, #1a0508 0%, #000000 100%);color: rgba(255,255,255,0.92);border-top: 1px solid rgba(255,255,255,0.06);box-shadow: 0 -8px 40px rgba(0,0,0,0.8);padding-top:40px;padding-bottom:18px}
+    .fla-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:var(--max-w);margin:0 auto;padding:0 20px}
+    .fla-footer .brand{font-weight:900;color:var(--accent-1);font-size:1.15rem}
+    .fla-footer .links a{display:block;color:rgba(255,255,255,0.88);margin:8px 0;text-decoration:none}
+    .fla-newsletter{background:transparent;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .fla-newsletter input{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:10px;border-radius:8px;width:100%}
+
+    /* Updated social icon styling (white, larger, accessible hit area) */
+    .fla-social {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:var(--footer-icon-size);
+      height:var(--footer-icon-size);
+      border-radius:10px;
+      background:rgba(255,255,255,0.02);
+      margin-right:10px;
+      color:#fff !important;
+      text-decoration:none;
+      font-size:28px;
+      transition:transform .12s, box-shadow .12s;
+    }
+    .fla-social:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.6); color:#fff !important; }
+    .fla-social i { pointer-events: none; } /* icon itself shouldn't intercept clicks */
+
+    .fla-bottom-bar{background:#000;border-top:1px solid rgba(255,255,255,0.02);padding:12px 20px;text-align:center;color:rgba(255,255,255,0.6);margin-top:18px}
+  </style>
+</head>
+<body id="top">
+
+    <!-- NAV -->
+  <header class="fla-navbar" role="banner" aria-label="Top Navigation">
+  <div class="fla-inner">
+    <!-- Logo: full page navigation (not just fragment) -->
+    <a class="fla-logo" href="index.html" onclick="window.location=this.href; return true;" aria-label="FLA SHOOT home" title="Home">FLA<span class="second">SH</span>OOT</a>
+
+    <!-- center icon rail (desktop) — pages first, section anchors point to index.html#
+         Each link uses an onclick guard to force full navigation if another script intercepts clicks -->
+    <nav class="fla-icon-rail d-none d-md-flex" role="navigation" aria-label="Primary">
+      <a class="fla-nav-link" href="index.html" onclick="window.location=this.href; return true;" aria-label="Home" title="Home"><i class="fa-solid fa-house"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="journey.html" onclick="window.location=this.href; return true;" aria-label="Journey" title="Journey"><i class="fa-solid fa-clock"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="ourwork.html" onclick="window.location=this.href; return true;" aria-label="Explore" title="Explore"><i class="fa-solid fa-compass"></i></a>
+      <div class="fla-nav-sep" aria-hidden="true"></div>
+
+      <a class="fla-nav-link" href="partner.html" onclick="window.location=this.href; return true;" aria-label="Partners" title="Partners"><i class="fa-solid fa-star"></i></a>
+  
+    </nav>
+
+    <!-- right actions (logo & icon rail alignment kept consistent with .fla-inner) -->
+    <div class="fla-actions">
+      <a class="fla-getapp d-none d-sm-inline-flex" href="#" aria-label="Get the App"><i class="fa-solid fa-mobile-screen-button"></i> Get the App <i class="fa-solid fa-chevron-right" style="opacity:.8;margin-left:6px"></i></a>
+      <button class="fla-contact" aria-label="Contact us">Contact Us</button>
+
+      <!-- mobile menu button — we sync aria-expanded in JS -->
+      <button class="fla-menu-btn d-md-none ms-2" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#flaOffcanvas" aria-controls="flaOffcanvas" aria-expanded="false" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Offcanvas mobile menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="flaOffcanvas" aria-labelledby="flaOffcanvasLabel" style="background:linear-gradient(180deg, rgba(20,6,6,0.98), rgba(10,3,3,0.98));">
+    <div class="offcanvas-header">
+      <h5 id="flaOffcanvasLabel">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+         
+
+
+      <a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="index.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-house" style="font-size:1.4rem; color:white;"></i> Home
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="journey.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-clock" style="font-size:1.4rem; color:white;"></i> Journey
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="ourwork.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-regular fa-compass" style="font-size:1.4rem; color:white;"></i> Explore
+</a>
+
+<a class="d-flex align-items-center gap-2 text-white mb-2" 
+   href="partner.html" onclick="window.location=this.href; return true;" 
+   style="font-size:1rem; text-decoration:none;">
+  <i class="fa-solid fa-wand-magic-sparkles" style="font-size:1.4rem; color:white;"></i> Partners
+</a>
+
+      <hr class="border-secondary">
+      <div class="d-grid gap-2 mt-3">
+        <a class="btn btn-outline-light" href="#"><i class="fa-solid fa-mobile-screen-button"></i> Get the App</a>
+        <button class="btn btn-danger" type="button">Contact Us</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fla-nav-spacer" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <main class="fla-hero" role="main" aria-label="Hero">
+    <div class="fla-hero-inner fla-wrap">
+      <div class="reveal" data-reveal>
+        <div style="display:flex;justify-content:center"><a class="hero-pill" href="#apply"><i class="fa-solid fa-sparkles"></i> Join as a Flashooter</a></div>
+      </div>
+
+      <div class="reveal" data-reveal>
+        <h1 class="fla-headline">Turn Your iPhone Into <span class="accent-line">an Income Machine</span></h1>
+      </div>
+
+      <div class="reveal" data-reveal>
+        <div style="display:flex;justify-content:center"><a class="hero-pill" href="#who"><i class="fa-solid fa-camera"></i> Who Are Flashooters?</a></div>
+      </div>
+
+      <div class="reveal" data-reveal>
+        <p class="hero-description">Flashooters are trained iPhone creators who shoot, edit, and deliver professional Instagram reels in just 10 minutes. Whether you're a student, hustler, or creative explorer—Flashoot helps you earn through content creation using nothing but your phone. We're live across India, UAE, USA — and growing fast. Join our expanding network of creators worldwide.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- WHY JOIN -->
+  <section id="features-title" class="fla-features" aria-labelledby="why-join">
+    <div class="fla-wrap">
+      <h2 id="why-join" class="fla-section-title">Why Join Flashoot?</h2>
+      <p class="fla-subtitle">Turn your iPhone into a creative business</p>
+
+      <div class="fla-feature-grid">
+        <!-- Cards can go here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO YOU'LL WORK WITH -->
+  <section id="who" class="who-section" aria-labelledby="who-work">
+    <div class="fla-wrap who-head">
+      <h2 id="who-work" class="fla-section-title">Who You'll Work With</h2>
+      <p class="fla-subtitle">Diverse Opportunities — Connect with amazing clients and grow your portfolio</p>
+    </div>
+
+    <div class="fla-wrap who-grid">
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+        <div>
+          <h4>Influencers &amp; Solo Creators</h4>
+          <p>Work with content creators and build your network.</p>
+        </div>
+      </div>
+
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-box-open"></i></div>
+        <div>
+          <h4>Small Businesses &amp; Startups</h4>
+          <p>Help growing businesses showcase their products.</p>
+        </div>
+      </div>
+
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-utensils"></i></div>
+        <div>
+          <h4>Restaurants, Cafes, Salons</h4>
+          <p>Capture the essence of local businesses.</p>
+        </div>
+      </div>
+
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <h4>Colleges, Events &amp; Communities</h4>
+          <p>Document special moments and gatherings.</p>
+        </div>
+      </div>
+
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-globe"></i></div>
+        <div>
+          <h4>Global Brand Campaigns</h4>
+          <p>Work with international brands and expand your reach.</p>
+        </div>
+      </div>
+
+      <div class="who-card reveal" data-reveal>
+        <div class="who-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <div>
+          <h4>Agencies &amp; Events</h4>
+          <p>Collaborate on larger campaigns and live events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / SUCCESS STORIES -->
+  <section id="testimonials-title" class="testimonials" aria-labelledby="testimonials-heading">
+    <div class="fla-wrap">
+      <div style="max-width:920px;margin:0 auto;text-align:center">
+        <h2 id="testimonials-heading" class="fla-section-title">Flashooter Success Stories</h2>
+        <p class="fla-subtitle">Real Stories, Real Success — See how Flashooters are turning their iPhones into income</p>
+      </div>
+
+      <div class="test-grid">
+        <div class="test-card reveal" data-reveal>
+          <div class="test-quote">“Started as a student, now making ₹25K+ every month part-time.”</div>
+          <div class="test-meta">
+            <img src="https://source.unsplash.com/100x100/?man,portrait" alt="Aarav">
+            <div>
+              <div class="name">Aarav</div>
+              <div class="role">Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-card reveal" data-reveal>
+          <div class="test-quote">“Flashoot gave me freedom and high-paying gigs. All I needed was my iPhone.”</div>
+          <div class="test-meta">
+            <img src="https://source.unsplash.com/100x100/?woman,portrait" alt="Riya">
+            <div>
+              <div class="name">Riya</div>
+              <div class="role">Dubai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY FORM -->
+  <section id="apply" class="apply-section" aria-labelledby="apply-title">
+    <div class="fla-wrap">
+      <div style="max-width:900px;margin:0 auto;text-align:center">
+        <h2 id="apply-title" class="fla-section-title">Ready to Start?</h2>
+        <p class="fla-subtitle">Join the world's fastest-growing creator network. Shoot. Edit. Deliver. Earn. All through your iPhone.</p>
+      </div>
+
+      <div class="apply-box reveal" data-reveal>
+        <form id="apply-form" novalidate>
+          <div class="form-row-grid">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required />
+            </div>
+
+            <div>
+              <label for="email">Email ID</label>
+              <input id="email" name="email" type="email" placeholder="Your email address" required />
+            </div>
+
+            <div>
+              <label for="whatsapp">WhatsApp Number</label>
+              <input id="whatsapp" name="whatsapp" type="tel" placeholder="Your WhatsApp number" required />
+            </div>
+
+            <div>
+              <label for="city">City &amp; Area</label>
+              <input id="city" name="city" type="text" placeholder="Your city and area" required />
+            </div>
+
+            <div class="full">
+              <label for="instagram">Instagram Profile / Reel Samples</label>
+              <input id="instagram" name="instagram" type="url" placeholder="Link to your Instagram profile or reel samples" />
+            </div>
+
+            <div>
+              <label for="iphone">Which iPhone do you use?</label>
+              <input id="iphone" name="iphone" type="text" placeholder="Your iPhone model" required />
+            </div>
+
+            <div>
+              <label for="why">Why do you want to join?</label>
+              <input id="why" name="why" type="text" placeholder="Tell us in 1-2 lines why you want to join Flashoot" required />
+            </div>
+
+            <div class="full">
+              <label for="notes">Anything else (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Add any notes or links (optional)"></textarea>
+            </div>
+          </div>
+
+          <div class="apply-cta">
+            <!-- removed emoji, professional CTA label -->
+            <button type="submit" class="fla-primary" id="applyBtn">Apply Now</button>
+          </div>
+
+          <div id="apply-success" role="status" aria-live="polite" style="display:none;margin-top:12px;color:rgba(144,238,144,0.95);font-weight:700">Thanks — your application has been submitted. We will reach out soon.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-title" class="faq-section" aria-labelledby="faq-heading">
+    <div class="fla-wrap">
+      <div class="faq-title">
+        <h2 id="faq-heading" class="fla-section-title">Got Questions?</h2>
+        <p class="fla-subtitle">Everything you need to know about becoming a Flashooter</p>
+      </div>
+
+      <div class="accordion" id="flaFaqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">How much do I get paid per shoot?</button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse" aria-labelledby="faq1" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">Payouts depend on the plan — typical per-shoot fees vary by city and time. Pro shoots commonly start at competitive rates; we handle payouts reliably and transparently.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">I don't have experience. Can I still apply?</button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">Yes — we train and certify new Flashooters. Many creators join with little formal experience and succeed after completing our workshops and demo shoots.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">Can I work only on weekends or evenings?</button>
+          </h2>
+          <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">Yes. You choose when to accept bookings; Flashoot is built to support part-time and flexible schedules.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">Is there any investment or fee?</button>
+          </h2>
+          <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="faq4" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">No mandatory fees for creators — we invest in training. You may optionally pay for advanced courses or gear, but basic onboarding is free.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq5">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">Will I get support after onboarding?</button>
+          </h2>
+          <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="faq5" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">Yes. We provide ongoing support, access to resources, and a creator community for feedback and growth.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq6">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">Can I apply if I'm not in India?</button>
+          </h2>
+          <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="faq6" data-bs-parent="#flaFaqAccordion">
+            <div class="accordion-body">We operate across several countries and are expanding. If your city isn't listed yet, still apply — we'll notify you when opportunities open up in your region.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating chat -->
+  <div class="floating-chat" aria-hidden="false" style="position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:1500">
+    <a class="wc-btn whatsapp" href="https://wa.me/919000000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;background:#25D366;color:#fff;font-size:20px;text-decoration:none"><i class="fa-brands fa-whatsapp"></i></a>
+    <button class="wc-btn support" aria-label="Open support chat" onclick="alert('Open chat — demo');" style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border:0;color:#fff;font-size:20px"> <i class="fa-solid fa-comment-dots"></i></button>
+  </div>
+
+  <!-- Footer -->
+  <footer role="contentinfo" class="fla-footer" aria-labelledby="footer-heading">
+    <div class="fla-wrap">
+      <div class="fla-footer-grid" id="footer-heading">
+        <div>
+          <div class="brand">FLA<span style="color:#fff">SH</span>OOT</div>
+          <p style="color:rgba(255,255,255,0.8);margin-top:8px">Instant reels delivered with creative quality and lightning speed. Trusted by creators and brands.</p>
+          <div style="margin-top:12px">
+            <a class="fla-social" href="#" aria-label="Instagram" style=""><i class="fa-brands fa-instagram"></i></a>
+            <a class="fla-social" href="#" aria-label="YouTube" style=""><i class="fa-brands fa-youtube"></i></a>
+            <a class="fla-social" href="#" aria-label="LinkedIn" style=""><i class="fa-brands fa-linkedin"></i></a>
+            <a class="fla-social" href="#" aria-label="X (Twitter)" style=""><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Product</strong>
+          <a href="#features-title">Features</a>
+          <a href="#pricing-title">Pricing</a>
+          <a href="#faq-title">FAQ</a>
+        </div>
+
+        <div class="links">
+          <strong style="display:block;margin-bottom:8px">Company</strong>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Partner</a>
+        </div>
+
+        <div>
+          <strong style="display:block;margin-bottom:8px">Newsletter</strong>
+          <div class="fla-newsletter">
+            <form id="fla-newsletter-form" class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Thanks — newsletter signup demo.');">
+              <input aria-label="Your email" type="email" placeholder="Enter your email" required />
+              <button class="fla-primary" type="submit">Subscribe</button>
+            </form>
+            <small style="display:block;margin-top:8px;color:rgba(255,255,255,0.6)">We send occasional updates. No spam.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fla-bottom-bar">
+        <small>© <span id="year"></span> FLA SHOOT — All rights reserved · <a href="#" rel="noopener">Privacy</a> · <a href="#" rel="noopener">Terms</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <script defer>
+    (function(){
+      // 1) Footer year
+      const yearEl = document.getElementById('year');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2) Nav spacer sizing (keeps page flow under fixed nav)
+      const nav = document.querySelector('.fla-navbar');
+      const spacer = document.querySelector('.fla-nav-spacer');
+
+      function setNavSpacer(){ if(nav && spacer) spacer.style.height = nav.getBoundingClientRect().height + 'px'; }
+      function debounce(fn, ms=120){let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a), ms);} }
+      window.addEventListener('load', setNavSpacer);
+      window.addEventListener('resize', debounce(setNavSpacer,120));
+
+      // 3) Reveal animations
+      if('IntersectionObserver' in window){
+        const reveals = document.querySelectorAll('[data-reveal]');
+        const io = new IntersectionObserver((entries, obs)=>{
+          entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('inview'); obs.unobserve(entry.target); }});
+        }, {threshold:0.16});
+        reveals.forEach(r => io.observe(r));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('inview'));
+      }
+
+      // 4) Smooth anchors + close offcanvas when clicked
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', e=>{
+          const href = a.getAttribute('href');
+          if(!href || href === '#') return;
+          const targetEl = document.querySelector(href);
+          if(targetEl){
+            e.preventDefault();
+            targetEl.scrollIntoView({behavior:'smooth', block: 'start'});
+            // close offcanvas if open (mobile)
+            const off = document.querySelector('.offcanvas.show');
+            if(off) bootstrap.Offcanvas.getInstance(off)?.hide();
+          }
+        });
+      });
+
+      // 5) Offcanvas aria-expanded sync
+      const offCanvasEl = document.getElementById('flaOffcanvas');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      if(offCanvasEl && mobileMenuBtn){
+        offCanvasEl.addEventListener('show.bs.offcanvas', ()=> { mobileMenuBtn.setAttribute('aria-expanded','true'); });
+        offCanvasEl.addEventListener('hidden.bs.offcanvas', ()=> { mobileMenuBtn.setAttribute('aria-expanded','false'); mobileMenuBtn.focus(); });
+        offCanvasEl.querySelectorAll('a').forEach(a=>{
+          a.addEventListener('click', ()=> { const off = document.querySelector('.offcanvas.show'); if(off) bootstrap.Offcanvas.getInstance(off)?.hide(); });
+        });
+      }
+
+      // 6) Active nav highlighting while scrolling (desktop icon rail)
+      const navLinks = Array.from(document.querySelectorAll('.fla-icon-rail .fla-nav-link'));
+      // Map nav links to referenced targets
+      const sections = [];
+      navLinks.forEach(link=>{
+        const target = link.getAttribute('data-target') || link.getAttribute('href');
+        if(!target) return;
+        const el = document.querySelector(target);
+        if(el) sections.push({link, el});
+        else if(target === '#top'){ // create sentinel for top
+          let sentinel = document.getElementById('top-sentinel');
+          if(!sentinel){
+            sentinel = document.createElement('div');
+            sentinel.id = 'top-sentinel';
+            sentinel.style.position = 'absolute';
+            sentinel.style.top = '0';
+            sentinel.style.left = '0';
+            sentinel.style.width = '1px';
+            sentinel.style.height = '1px';
+            sentinel.style.pointerEvents = 'none';
+            document.body.insertBefore(sentinel, document.body.firstChild);
+          }
+          sections.push({link, el: sentinel});
+        }
+      });
+
+      if('IntersectionObserver' in window && sections.length){
+        const observerOptions = { root: null, rootMargin: '-30% 0px -50% 0px', threshold: 0.01 };
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              // clear then set
+              navLinks.forEach(n => n.classList.remove('selected'));
+              const match = sections.find(s => s.el === entry.target);
+              if(match) match.link.classList.add('selected');
+            }
+          });
+        }, observerOptions);
+        sections.forEach(s => sectionObserver.observe(s.el));
+      } else {
+        // fallback: compute nearest on scroll
+        window.addEventListener('scroll', debounce(()=> {
+          let best = null, bestDist = Infinity;
+          sections.forEach(({link,el})=>{
+            const rect = el.getBoundingClientRect();
+            const dist = Math.abs(rect.top - (nav.getBoundingClientRect().height + 20));
+            if(dist < bestDist){ bestDist = dist; best = link; }
+          });
+          if(best){
+            navLinks.forEach(n => n.classList.remove('selected'));
+            best.classList.add('selected');
+          }
+        }, 120));
+      }
+
+      // immediate feedback on click
+      navLinks.forEach(link=>{
+        link.addEventListener('click', ()=> {
+          navLinks.forEach(n => n.classList.remove('selected'));
+          link.classList.add('selected');
+        });
+      });
+
+      // 7) Ensure offcanvas links close (redundant safety)
+      document.querySelectorAll('.offcanvas .d-flex a').forEach(a=>{
+        a.addEventListener('click', ()=> { const off = document.querySelector('.offcanvas.show'); if(off) bootstrap.Offcanvas.getInstance(off)?.hide(); });
+      });
+
+      // 8) Apply form handling (client-side demo)
+      const form = document.getElementById('apply-form');
+      const btn = document.getElementById('applyBtn');
+      const success = document.getElementById('apply-success');
+      if(form){
+        form.addEventListener('submit', (ev)=>{
+          ev.preventDefault();
+          if(!form.checkValidity()){
+            form.reportValidity();
+            return;
+          }
+          btn.disabled = true; btn.textContent = 'Sending...';
+          setTimeout(()=>{
+            btn.disabled = false; btn.textContent = 'Apply Now';
+            success.style.display = 'block';
+            form.reset();
+            success.scrollIntoView({behavior:'smooth',block:'center'});
+          }, 900);
+        });
+      }
+
+      // 9) Respect reduced motion
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(reduced && reduced.matches){ document.querySelectorAll('*').forEach(el => el.style.transition = 'none'); }
+
+    })();
+  </script>
+</body>
+</html>
